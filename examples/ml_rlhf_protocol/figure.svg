@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 660" width="1480" height="660">
+  <defs>
+    <linearGradient id="grad_8_panel_s2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect id="_canvas_bg" x="0" y="0" width="1480" height="660" fill="#ffffff"/>
+  <rect id="legend_bar" x="850" y="12" width="600" height="36" fill="#F8FAFC" rx="8" ry="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect id="leg_train_sw" x="870" y="21" width="20" height="18" fill="#FFF3EE" rx="4" ry="4" stroke="#C85A32" stroke-width="2"/>
+  <g id="leg_train_txt">
+    <text x="898" y="33.12" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="700" font-style="normal" fill="#9A3412">Trainable</text>
+  </g>
+  <rect id="leg_frz_sw" x="1030" y="21" width="20" height="18" fill="#E2E8F0" rx="4" ry="4" stroke="#64748B" stroke-width="2"/>
+  <g id="leg_frz_txt">
+    <text x="1058" y="33.12" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="700" font-style="normal" fill="#475569">Frozen</text>
+  </g>
+  <svg viewBox="0 0 44 16" id="leg_grad_arr" x="1180" y="22" width="44" height="16"><path d="M2 8 L34 8" stroke="#C85A32" stroke-width="2.4" stroke-dasharray="5 3" fill="none" /><polygon points="34,3 42,8 34,13" fill="#C85A32" /></svg>
+  <g id="leg_grad_txt">
+    <text x="1232" y="33.12" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#9A3412">Gradient Update</text>
+  </g>
+  <rect id="panel_s1" x="30" y="62" width="540" height="566" fill="#F9F8FC" rx="14" ry="14" stroke="#C4B5FD" stroke-width="1.8"/>
+  <rect id="panel_s2" x="690" y="62" width="760" height="566" fill="url(#grad_8_panel_s2)" rx="14" ry="14" stroke="#4C3B78" stroke-width="2"/>
+  <g id="hdr_s1">
+    <text x="48" y="100.7" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" fill="#4C3B78">(a) Stage 1: Supervised Fine-Tuning (SFT)</text>
+  </g>
+  <g id="hdr_s2">
+    <text x="716" y="100.7" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" fill="#4C3B78">(b) Stage 2: Direct Preference Optimization (DPO)</text>
+  </g>
+  <rect id="s1_data" x="110" y="142" width="380" height="82" fill="#FFFFFF" rx="10" ry="10" stroke="#4C3B78" stroke-width="1.6"/>
+  <g id="s1_data_txt">
+    <text x="300" y="175.69" text-anchor="middle" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" font-style="normal" fill="#1E293B">Demonstration Dataset</text>
+    <text x="300" y="196.94" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#475569">Pairs (x, y) ~ D_SFT</tspan></text>
+  </g>
+  <svg viewBox="0 0 24 54" id="arr_s1_d2m" x="288" y="228" width="24" height="54"><path d="M12 2 L12 42" stroke="#4C3B78" stroke-width="2.5" fill="none" /><polygon points="6,42 12,52 18,42" fill="#4C3B78" /></svg>
+  <rect id="s1_model" x="110" y="286" width="380" height="112" fill="#FFF3EE" rx="12" ry="12" stroke="#C85A32" stroke-width="2.2"/>
+  <g id="s1_model_txt">
+    <text x="300" y="334.26" text-anchor="middle" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#9A3412">Pretrained LLM Backbone</text>
+    <text x="300" y="356.76" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#475569">Policy π</tspan><tspan dy="4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#475569">SFT</tspan><tspan dy="-4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#475569"> (Trainable)</tspan></text>
+  </g>
+  <svg viewBox="0 0 24 62" id="arr_s1_m2l" x="288" y="402" width="24" height="62"><path d="M12 2 L12 50" stroke="#4C3B78" stroke-width="2.5" fill="none" /><polygon points="6,50 12,60 18,50" fill="#4C3B78" /></svg>
+  <rect id="s1_loss" x="110" y="468" width="380" height="92" fill="#FFFFFF" rx="12" ry="12" stroke="#C85A32" stroke-width="2"/>
+  <g id="s1_loss_txt">
+    <text x="300" y="517.51" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#1E293B">L</tspan><tspan dy="4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1E293B">SFT</tspan><tspan dy="-4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#1E293B"> = -E[ log π</tspan><tspan dy="4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1E293B">SFT</tspan><tspan dy="-4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#1E293B">(y | x) ]</tspan></text>
+  </g>
+  <svg viewBox="0 0 56 188" id="arr_s1_grad" x="52" y="334" width="56" height="188"><path d="M54 180 L14 180 L14 10 L44 10" stroke="#C85A32" stroke-width="2.4" stroke-dasharray="6 4" fill="none" /><polygon points="44,4 54,10 44,16" fill="#C85A32" /></svg>
+  <svg viewBox="0 0 110 36" id="handoff_arr" x="576" y="324" width="110" height="36"><path d="M2 18 L92 18" stroke="#4C3B78" stroke-width="4" fill="none" /><polygon points="92,8 108,18 92,28" fill="#4C3B78" /></svg>
+  <g id="handoff_lbl">
+    <text x="630" y="289.12" text-anchor="middle" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="700" font-style="normal" fill="#4C3B78">Init Weights</text>
+    <text x="630" y="309.12" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="700" font-style="normal" fill="#4C3B78">from π</tspan><tspan dy="4.35" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="12" font-weight="700" font-style="normal" fill="#4C3B78">SFT</tspan></text>
+  </g>
+  <rect id="s2_data" x="850" y="142" width="440" height="82" fill="#FFFFFF" rx="10" ry="10" stroke="#2F855A" stroke-width="1.8"/>
+  <g id="s2_data_txt">
+    <text x="1070" y="175.69" text-anchor="middle" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" font-style="normal" fill="#14532D">Preference Triplets</text>
+    <text x="1070" y="196.94" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#475569">Prompt x, Winner y</tspan><tspan dy="4.62" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#475569">w</tspan><tspan dy="-4.62" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#475569">, Loser y</tspan><tspan dy="4.62" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#475569">l</tspan></text>
+  </g>
+  <svg viewBox="0 0 400 58" id="arr_s2_fork" x="870" y="226" width="400" height="58"><path d="M200 2 L200 22 L30 22 L30 46" stroke="#4C3B78" stroke-width="2.4" fill="none" /><polygon points="24,46 30,56 36,46" fill="#4C3B78" /><path d="M200 22 L370 22 L370 46" stroke="#64748B" stroke-width="2.4" fill="none" /><polygon points="364,46 370,56 376,46" fill="#64748B" /></svg>
+  <rect id="s2_policy" x="760" y="286" width="280" height="112" fill="#FFF3EE" rx="12" ry="12" stroke="#C85A32" stroke-width="2.2"/>
+  <g id="s2_policy_txt">
+    <text x="900" y="334.26" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#9A3412">Active Policy π</tspan><tspan dy="4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#9A3412">θ</tspan></text>
+    <text x="900" y="356.76" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#475569">(Trainable Weights)</tspan></text>
+  </g>
+  <rect id="s2_ref" x="1100" y="286" width="280" height="112" fill="#E2E8F0" rx="12" ry="12" stroke="#64748B" stroke-width="2"/>
+  <g id="s2_ref_txt">
+    <text x="1240" y="334.26" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#334155">Reference Policy π</tspan><tspan dy="4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#334155">ref</tspan></text>
+    <text x="1240" y="356.76" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#475569">(Frozen Anchor)</tspan></text>
+  </g>
+  <svg viewBox="0 0 400 66" id="arr_s2_merge" x="870" y="400" width="400" height="66"><path d="M30 2 L30 34 L200 34 L200 54" stroke="#4C3B78" stroke-width="2.4" fill="none" /><path d="M370 2 L370 34 L200 34" stroke="#64748B" stroke-width="2.4" fill="none" /><polygon points="194,54 200,64 206,54" fill="#4C3B78" /></svg>
+  <rect id="s2_loss" x="760" y="468" width="620" height="92" fill="#FFFFFF" rx="12" ry="12" stroke="#2F855A" stroke-width="2"/>
+  <g id="s2_loss_txt">
+    <text x="1070" y="506.26" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#1E293B">L</tspan><tspan dy="4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1E293B">DPO</tspan><tspan dy="-4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#1E293B"> = -log σ( β [ r(y</tspan><tspan dy="4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1E293B">w</tspan><tspan dy="-4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#1E293B">) - r(y</tspan><tspan dy="4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1E293B">l</tspan><tspan dy="-4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" fill="#1E293B">) ] )</tspan></text>
+    <text x="1070" y="528.76" text-anchor="middle"><tspan font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#2F855A">Implicit Reward Margin + β D</tspan><tspan dy="4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="12" font-weight="400" font-style="normal" fill="#2F855A">KL</tspan><tspan dy="-4.9" font-family="Arial, Helvetica, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" fill="#2F855A"> Anchor</tspan></text>
+  </g>
+  <svg viewBox="0 0 52 188" id="arr_s2_grad" x="706" y="334" width="52" height="188"><path d="M50 180 L12 180 L12 10 L40 10" stroke="#C85A32" stroke-width="2.4" stroke-dasharray="6 4" fill="none" /><polygon points="40,4 50,10 40,16" fill="#C85A32" /></svg>
+</svg>

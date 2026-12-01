@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "source_id": "neurips",
+  "description": "Original NeurIPS/ICML/ICLR visual gene catalog for machine learning figures (zero copyrighted images redistributed).",
+  "entries": [
+    {
+      "id": "nips_arch_001",
+      "title": "Modular Transformer and State-Space Block Architecture",
+      "venue": "NeurIPS",
+      "domain": ["ml", "machine-learning", "llm", "architecture", "sequence-modeling"],
+      "role": ["module_architecture"],
+      "layout_skeleton": ["two-panel-split", "macro-to-micro-zoom", "vertical-residual-stream"],
+      "color_scheme": {
+        "style": "neurips-pastel-ink",
+        "primary": ["#2B5B84", "#0D9488"],
+        "accent": ["#D97706"],
+        "neutral": ["#F8FAFC", "#E2E8F0", "#0F172A"]
+      },
+      "primitives": [
+        "zoom-callout-trapezoid",
+        "orthogonal-skip-rail",
+        "operator-badge",
+        "stack-multiplier-bracket",
+        "token-sequence-strip"
+      ],
+      "spec_path": "specs/nips_arch_001.md",
+      "aspect_ratio": "1.94:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "nips_train_002",
+      "title": "Two-Stage Pretraining and Alignment RLHF Protocol",
+      "venue": "NeurIPS",
+      "domain": ["ml", "machine-learning", "alignment", "rlhf", "post-training"],
+      "role": ["training_protocol", "pipeline_overview"],
+      "layout_skeleton": ["split-stage-columns", "checkpoint-handoff"],
+      "color_scheme": {
+        "style": "icml-plum-sage",
+        "primary": ["#4C3B78", "#2F855A"],
+        "accent": ["#C85A32"],
+        "neutral": ["#F9F8FC", "#E2E8F0", "#1E293B"]
+      },
+      "primitives": [
+        "stage-panel-cards",
+        "frozen-trainable-badges",
+        "checkpoint-handoff-arrow",
+        "loss-objective-pill",
+        "dashed-gradient-loop"
+      ],
+      "spec_path": "specs/nips_train_002.md",
+      "aspect_ratio": "2.18:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "nips_diff_003",
+      "title": "Iterative Denoising and Flow-Matching Generative Pipeline",
+      "venue": "ICLR",
+      "domain": ["ml", "machine-learning", "generative-models", "diffusion", "flow-matching"],
+      "role": ["pipeline_overview", "training_protocol"],
+      "layout_skeleton": ["dual-track-timeline", "bidirectional-trajectory"],
+      "color_scheme": {
+        "style": "editorial-mono-blue",
+        "primary": ["#1E3A8A", "#64748B"],
+        "accent": ["#D97706"],
+        "neutral": ["#FFFFFF", "#F1F5F9", "#0F172A"]
+      },
+      "primitives": [
+        "state-progression-strip",
+        "bidirectional-arcs",
+        "conditioning-injector",
+        "time-axis-bar",
+        "distribution-curve-icon"
+      ],
+      "spec_path": "specs/nips_diff_003.md",
+      "aspect_ratio": "2.25:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "nips_agent_004",
+      "title": "Reasoning and Tool-Use Agentic Loop Diagram",
+      "venue": "NeurIPS",
+      "domain": ["ml", "machine-learning", "agents", "reasoning", "tool-use"],
+      "role": ["pipeline_overview", "module_architecture"],
+      "layout_skeleton": ["hub-and-cycle", "closed-loop-orbit"],
+      "color_scheme": {
+        "style": "neurips-cobalt-teal",
+        "primary": ["#1D4ED8", "#0F766E"],
+        "accent": ["#D97706"],
+        "neutral": ["#F8FAFC", "#E2E8F0", "#0F172A"]
+      },
+      "primitives": [
+        "numbered-step-pills",
+        "closed-loop-track",
+        "decision-gate-diamond",
+        "memory-cylinder-card",
+        "tool-pill-group"
+      ],
+      "spec_path": "specs/nips_agent_004.md",
+      "aspect_ratio": "2.00:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "nips_rep_005",
+      "title": "Representation Space and Contrastive Geometry Diagram",
+      "venue": "ICML",
+      "domain": ["ml", "machine-learning", "representation-learning", "contrastive", "theory"],
+      "role": ["representation_diagram"],
+      "layout_skeleton": ["before-after-split", "manifold-scatter"],
+      "color_scheme": {
+        "style": "colorblind-dual-encoded",
+        "primary": ["#2563EB", "#059669"],
+        "accent": ["#D95D39"],
+        "neutral": ["#FFFFFF", "#CBD5E1", "#334155"]
+      },
+      "primitives": [
+        "dual-encoded-scatter",
+        "manifold-ring",
+        "pull-push-vectors",
+        "decision-boundary-curve",
+        "compact-marker-legend"
+      ],
+      "spec_path": "specs/nips_rep_005.md",
+      "aspect_ratio": "2.19:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "nips_bench_006",
+      "title": "Benchmark Construction and Evaluation Pipeline",
+      "venue": "NeurIPS",
+      "domain": ["ml", "machine-learning", "benchmarks", "evaluation", "datasets"],
+      "role": ["benchmark_overview", "pipeline_overview"],
+      "layout_skeleton": ["four-stage-funnel", "left-to-right"],
+      "color_scheme": {
+        "style": "cvf-slate-teal",
+        "primary": ["#1B4F72", "#2A9D8F"],
+        "accent": ["#D97706"],
+        "neutral": ["#F8FAFC", "#E2E8F0", "#1E293B"]
+      },
+      "primitives": [
+        "stage-header-chevrons",
+        "filter-gate-stack",
+        "stat-count-badges",
+        "taxonomy-pill-grid",
+        "human-verify-callout"
+      ],
+      "spec_path": "specs/nips_bench_006.md",
+      "aspect_ratio": "2.39:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "figsmith"
+version = "0.1.0"
+description = "Zero-API-key, cross-platform Agent Skill for publication-grade editable research figures (Figma, native PPTX, SVG)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["agent-skills", "academic-figures", "pptx", "figma", "svg", "scientific-illustration"]
+dependencies = [
+    "python-pptx>=1.0.0",
+    "lxml>=5.0.0",
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+render = [
+    "resvg-py>=0.2.0",
+    "pypdfium2>=4.25.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "jsonschema>=4.22.0",
+    "PyYAML>=6.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

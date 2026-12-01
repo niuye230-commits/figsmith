@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "project": "figsmith",
+  "version": "0.1.0",
+  "domains": [
+    "cv",
+    "ml"
+  ],
+  "registries": [
+    {
+      "source_id": "cvf",
+      "path": "registries/cvf.json",
+      "style_guide": "style-guides/cvpr-vision.md",
+      "description": "Original CVPR/ICCV/ECCV visual style archetypes for computer vision figures."
+    },
+    {
+      "source_id": "neurips",
+      "path": "registries/neurips.json",
+      "style_guide": "style-guides/neurips-ml.md",
+      "description": "Original NeurIPS/ICML/ICLR visual style archetypes for machine learning figures."
+    },
+    {
+      "source_id": "cvf_2025",
+      "path": "registries/cvf_2025.json",
+      "style_guide": "style-guides/cvpr-vision.md",
+      "description": "30 original CVPR/ICCV 2025 Detection & Segmentation visual gene cards (text-only, MIT)."
+    }
+  ]
+}

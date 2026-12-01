@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "source_id": "cvf",
+  "description": "Original CVPR/ICCV/ECCV visual gene catalog for computer vision figures (zero copyrighted images redistributed).",
+  "entries": [
+    {
+      "id": "cvf_det_001",
+      "title": "Query-Based Object Detector Pipeline Overview",
+      "venue": "CVPR",
+      "domain": ["cv", "computer-vision", "object-detection"],
+      "role": ["pipeline_overview"],
+      "layout_skeleton": ["left-to-right", "two-tier-supervision", "orthogonal-backbone"],
+      "color_scheme": {
+        "style": "cvf-slate-cobalt",
+        "primary": ["#1B4F72", "#2E86AB"],
+        "accent": ["#D95D39"],
+        "neutral": ["#F8FAFC", "#E2E8F0", "#1E293B"]
+      },
+      "primitives": [
+        "real-rgb-crop",
+        "feature-pyramid",
+        "query-token-strip",
+        "dashed-loss-zone",
+        "legend-strip"
+      ],
+      "spec_path": "specs/cvf_det_001.md",
+      "aspect_ratio": "2.16:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "cvf_seg_002",
+      "title": "Multi-Scale Encoder-Decoder Segmentation Architecture",
+      "venue": "CVPR",
+      "domain": ["cv", "computer-vision", "semantic-segmentation", "instance-segmentation"],
+      "role": ["pipeline_overview", "module_architecture"],
+      "layout_skeleton": ["left-to-right", "encoder-decoder-hourglass", "skip-bridges"],
+      "color_scheme": {
+        "style": "iccv-indigo-amber",
+        "primary": ["#2C3E7B", "#3B8B6E"],
+        "accent": ["#E07A2B"],
+        "neutral": ["#F4F6FA", "#CBD5E1", "#1E293B"]
+      },
+      "primitives": [
+        "real-rgb-crop",
+        "3d-tensor-stack",
+        "skip-bridge-arrows",
+        "operator-badge",
+        "scale-ruler"
+      ],
+      "spec_path": "specs/cvf_seg_002.md",
+      "aspect_ratio": "2.05:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "cvf_vlm_003",
+      "title": "Vision-Language Multimodal Alignment Pipeline",
+      "venue": "CVPR",
+      "domain": ["cv", "computer-vision", "multimodal", "vision-language", "vlm"],
+      "role": ["pipeline_overview"],
+      "layout_skeleton": ["left-to-right", "dual-branch-converging", "token-stream"],
+      "color_scheme": {
+        "style": "minimalist-graphite-coral",
+        "primary": ["#1D4ED8", "#0F766E"],
+        "accent": ["#D95D39"],
+        "neutral": ["#F8FAFC", "#E2E8F0", "#0F172A"]
+      },
+      "primitives": [
+        "real-rgb-crop",
+        "token-sequence-strip",
+        "frozen-trainable-badges",
+        "converging-connectors",
+        "chat-output-card"
+      ],
+      "spec_path": "specs/cvf_vlm_003.md",
+      "aspect_ratio": "2.22:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "cvf_3d_004",
+      "title": "Multi-View and 3D BEV Perception Framework",
+      "venue": "CVPR",
+      "domain": ["cv", "computer-vision", "3d-vision", "autonomous-driving", "bev"],
+      "role": ["pipeline_overview"],
+      "layout_skeleton": ["left-to-right", "temporal-feedback-loop", "multi-head-fan"],
+      "color_scheme": {
+        "style": "cvf-cobalt-teal",
+        "primary": ["#1B4F72", "#2A9D8F"],
+        "accent": ["#D97706"],
+        "neutral": ["#F8FAFC", "#CBD5E1", "#1E293B"]
+      },
+      "primitives": [
+        "multi-view-thumbnails",
+        "isometric-bev-grid",
+        "temporal-feedback-arrow",
+        "multi-head-fan",
+        "3d-bbox-wireframe"
+      ],
+      "spec_path": "specs/cvf_3d_004.md",
+      "aspect_ratio": "2.11:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "cvf_mod_005",
+      "title": "Fine-Grained Feature Fusion and Cross-Attention Zoom-In",
+      "venue": "ICCV",
+      "domain": ["cv", "computer-vision", "module-design", "attention"],
+      "role": ["module_architecture"],
+      "layout_skeleton": ["bottom-to-top", "dual-stream-fusion", "residual-rail"],
+      "color_scheme": {
+        "style": "clean-cobalt-teal",
+        "primary": ["#1E40AF", "#0F766E"],
+        "accent": ["#D95D39"],
+        "neutral": ["#FFFFFF", "#F1F5F9", "#334155"]
+      },
+      "primitives": [
+        "operator-badge",
+        "matrix-block",
+        "orthogonal-skip-rail",
+        "outer-dashed-frame",
+        "tensor-shape-tag"
+      ],
+      "spec_path": "specs/cvf_mod_005.md",
+      "aspect_ratio": "1.05:1",
+      "column_fit": "single",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    },
+    {
+      "id": "cvf_cmp_006",
+      "title": "Qualitative Comparison Grid with ROI Zoom Callouts",
+      "venue": "ICCV",
+      "domain": ["cv", "computer-vision", "restoration", "segmentation", "detection"],
+      "role": ["comparison_grid", "ablation_visual"],
+      "layout_skeleton": ["matrix-grid", "roi-zoom-callouts"],
+      "color_scheme": {
+        "style": "editorial-high-contrast",
+        "primary": ["#0F172A", "#2563EB"],
+        "accent": ["#DC2626", "#D97706"],
+        "neutral": ["#FFFFFF", "#E2E8F0", "#475569"]
+      },
+      "primitives": [
+        "real-rgb-crop",
+        "roi-callout-box",
+        "leader-lines",
+        "metric-caption-bar",
+        "ours-column-emphasis"
+      ],
+      "spec_path": "specs/cvf_cmp_006.md",
+      "aspect_ratio": "1.90:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "original",
+        "license_note": "Original figsmith visual gene card under MIT License."
+      }
+    }
+  ]
+}

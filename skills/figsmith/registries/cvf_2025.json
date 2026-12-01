@@ -1,0 +1,1599 @@
+{
+  "schema_version": "1.0",
+  "source_id": "cvf_2025",
+  "description": "30 original text-only 4-dimension visual gene cards distilled from CVPR/ICCV 2025 Detection & Segmentation figures (zero copyrighted images redistributed).",
+  "entries": [
+    {
+      "id": "cvf25_det_01",
+      "title": "Decoupled-Query Monocular 3D Object Detector Pipeline",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "monocular-3d",
+        "detr"
+      ],
+      "role": [
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "left-to-right",
+        "dual-stacked-decoder",
+        "vertical-output-column"
+      ],
+      "color_scheme": {
+        "style": "pastel-blue-apricot-clean",
+        "primary": [
+          "#6B8EC2",
+          "#D4E4F7"
+        ],
+        "accent": [
+          "#E8A87C",
+          "#F6D5B8"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#334155"
+        ]
+      },
+      "primitives": [
+        "real-rgb-crop",
+        "feature-pyramid-bars",
+        "dashed-decoder-stack",
+        "query-token-squares",
+        "geometry-formula-callout"
+      ],
+      "spec_path": "specs/cvf25_det_01.md",
+      "aspect_ratio": "1.74:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Pu_MonoDGP_Monocular_3D_Object_Detection_with_Decoupled-Query_and_Geometry-Error_Priors_CVPR_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_02",
+      "title": "Three-Tier Teacher-TA-Student Knowledge Distillation Detector",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "3d-vision",
+        "knowledge-distillation",
+        "bev"
+      ],
+      "role": [
+        "training_protocol",
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "three-row-horizontal-tiers",
+        "right-sidebar-distillation-matrix"
+      ],
+      "color_scheme": {
+        "style": "magenta-coral-amber-tiers",
+        "primary": [
+          "#C85AA3",
+          "#F47C98"
+        ],
+        "accent": [
+          "#F59E0B",
+          "#E11D48"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "three-tier-dashed-bands",
+        "3d-tensor-slabs",
+        "isometric-bev-rhombus",
+        "distillation-relation-sidebar",
+        "operator-legend-column"
+      ],
+      "spec_path": "specs/cvf25_det_02.md",
+      "aspect_ratio": "1.67:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Liu_MonoTAKD_Teaching_Assistant_Knowledge_Distillation_for_Monocular_3D_Object_Detection_CVPR_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_03",
+      "title": "Query-Based Radar-Camera 3D BEV Detector with Polar Ray Sampling",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "3d-vision",
+        "radar-camera",
+        "bev"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "dual-modality-left-to-right",
+        "top-right-polar-zoom-inset"
+      ],
+      "color_scheme": {
+        "style": "pastel-lilac-sky-sage",
+        "primary": [
+          "#60A5FA",
+          "#A78BFA"
+        ],
+        "accent": [
+          "#F59E0B",
+          "#34D399"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "polar-circular-grid",
+        "ray-sampling-zoom-callout",
+        "dual-sensor-input-stack",
+        "3d-bev-slab-icons",
+        "stacked-decoder-cards"
+      ],
+      "spec_path": "specs/cvf25_det_03.md",
+      "aspect_ratio": "2.19:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Chu_RaCFormer_Towards_High-Quality_3D_Object_Detection_via_Query-based_Radar-Camera_Fusion_CVPR_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_04",
+      "title": "Multi-Time Inquiry DETR Encoder-Decoder Zoom-In Architecture",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "detr",
+        "attention"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "bottom-macro-backbone",
+        "top-zoom-in-decoder-panel"
+      ],
+      "color_scheme": {
+        "style": "cornflower-blue-terracotta",
+        "primary": [
+          "#5B9BD5",
+          "#9DC3E6"
+        ],
+        "accent": [
+          "#ED7D31",
+          "#F8CAAC"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F4F6F9",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "feature-pyramid-slanted-sheets",
+        "u-like-encoder-decoder-bridges",
+        "parallel-inquiry-heads-inset",
+        "token-circle-vs-square-legend",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_det_04.md",
+      "aspect_ratio": "1.87:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Nan_MI-DETR_An_Object_Detection_Model_with_Multi-time_Inquiries_Mechanism_CVPR_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_05",
+      "title": "Two-Stage Semi-Supervised Super-Teacher DETR Training Protocol",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "detr",
+        "semi-supervised"
+      ],
+      "role": [
+        "training_protocol",
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "two-stage-left-to-right",
+        "teacher-student-ema-loop"
+      ],
+      "color_scheme": {
+        "style": "pastel-sky-blush-amber",
+        "primary": [
+          "#7DA7D9",
+          "#B8D4F1"
+        ],
+        "accent": [
+          "#E07A5F",
+          "#F4C2C2"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#334155"
+        ]
+      },
+      "primitives": [
+        "stage-header-pills",
+        "frozen-trainable-flame-snowflake",
+        "ema-update-arrow",
+        "circular-loss-badges",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_det_05.md",
+      "aspect_ratio": "2.98:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Shehzadi_STEP-DETR_Advancing_DETR-based_Semi-Supervised_Object_Detection_with_Super_Teacher_and_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_06",
+      "title": "Fine-Grained MoE Supernet Expansion & Subnet Search for Open-Vocab DETR",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "open-vocabulary",
+        "detr"
+      ],
+      "role": [
+        "module_architecture",
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "three-column-pretrain-expand-search",
+        "matrix-decomposition-inset"
+      ],
+      "color_scheme": {
+        "style": "blush-rose-teal-amber",
+        "primary": [
+          "#E89BAE",
+          "#7CB9C8"
+        ],
+        "accent": [
+          "#F2B84B",
+          "#D95D39"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F3F4F6",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "token-grid-strip",
+        "expert-expansion-fan",
+        "matrix-slice-decomposition",
+        "router-selection-gate",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_det_06.md",
+      "aspect_ratio": "2.63:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Lu_Dynamic-DINO_Fine-Grained_Mixture_of_Experts_Tuning_for_Real-time_Open-Vocabulary_Object_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_07",
+      "title": "Multi-Scale Feature Multiplexing Network for Small Object Detection",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "small-object",
+        "remote-sensing"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "two-tier-top-routing-table-bottom-pyramid-grid"
+      ],
+      "color_scheme": {
+        "style": "soft-sage-gold-lavender",
+        "primary": [
+          "#A8D5BA",
+          "#F9E29C"
+        ],
+        "accent": [
+          "#D4B5E8",
+          "#E07A5F"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#334155"
+        ]
+      },
+      "primitives": [
+        "inline-binary-schedule-table",
+        "multi-scale-lattice-grid",
+        "aerial-rgb-input-output",
+        "circular-fusion-nodes",
+        "shaded-stage-enclosures"
+      ],
+      "spec_path": "specs/cvf25_det_07.md",
+      "aspect_ratio": "2.32:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Sharma_DM-EFS_Dynamically_Multiplexed_Expanded_Features_Set_Form_for_Robust_and_ICCV_2025_paper.html",
+        "figure_hint": "Fig.3",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_08",
+      "title": "Single-Domain Open-Set Detector with Embedding Graph Compaction",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "open-world",
+        "detr"
+      ],
+      "role": [
+        "pipeline_overview",
+        "representation_diagram"
+      ],
+      "layout_skeleton": [
+        "left-detector-backbone",
+        "center-embedding-space",
+        "right-subgraph-zoom"
+      ],
+      "color_scheme": {
+        "style": "pastel-blue-butter-mint",
+        "primary": [
+          "#60A5FA",
+          "#34D399"
+        ],
+        "accent": [
+          "#F59E0B",
+          "#E11D48"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#E2E8F0",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "embedding-cluster-canvas",
+        "pull-push-subgraph-diagram",
+        "zoom-magnifier-panel",
+        "matched-vs-unmatched-tokens",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_det_08.md",
+      "aspect_ratio": "3.45:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Yuan_ASGS_Single-Domain_Generalizable_Open-Set_Object_Detection_via_Adaptive_Subgraph_Searching_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_09",
+      "title": "Open-Vocabulary Multi-View Indoor 3D Detector (Training vs. Inference Split)",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "open-vocabulary",
+        "3d-vision"
+      ],
+      "role": [
+        "pipeline_overview",
+        "training_protocol"
+      ],
+      "layout_skeleton": [
+        "two-panel-training-vs-inference",
+        "3d-voxel-to-clip-alignment"
+      ],
+      "color_scheme": {
+        "style": "sky-mint-amber-soft",
+        "primary": [
+          "#5B9BD5",
+          "#4CAF50"
+        ],
+        "accent": [
+          "#F59E0B",
+          "#E07A5F"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#334155"
+        ]
+      },
+      "primitives": [
+        "split-train-infer-panels",
+        "3d-voxel-cube-volume",
+        "clip-dual-encoder-alignment",
+        "multi-view-rgb-stack",
+        "3d-room-bbox-output"
+      ],
+      "spec_path": "specs/cvf25_det_09.md",
+      "aspect_ratio": "2.61:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Hsu_OpenM3D_Open_Vocabulary_Multi-view_Indoor_3D_Object_Detection_without_Human_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_10",
+      "title": "Test-Time Dual Uncertainty Optimization for Monocular 3D Detection",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "monocular-3d"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "three-panel-meta-plus-two-submodules"
+      ],
+      "color_scheme": {
+        "style": "amber-navy-teal-panels",
+        "primary": [
+          "#1E6091",
+          "#2A9D8F"
+        ],
+        "accent": [
+          "#F59E0B",
+          "#D95D39"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#E2E8F0",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "three-bordered-subpanels",
+        "inline-mini-distribution-plot",
+        "surface-normal-map-comparison",
+        "multi-head-branch-stack",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_det_10.md",
+      "aspect_ratio": "3.05:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Hu_Adaptive_Dual_Uncertainty_Optimization_Boosting_Monocular_3D_Object_Detection_under_ICCV_2025_paper.html",
+        "figure_hint": "Fig.3",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_11",
+      "title": "Adaptive Parallel RAW Image Processing & Object Detection Pipeline",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "raw-vision"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "top-macro-ribbon",
+        "bottom-expanded-module-plus-legend"
+      ],
+      "color_scheme": {
+        "style": "mint-slate-coral-clean",
+        "primary": [
+          "#4D908E",
+          "#577590"
+        ],
+        "accent": [
+          "#E76F51",
+          "#F4A261"
+        ],
+        "neutral": [
+          "#F4F6F8",
+          "#CBD5E1",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "top-ribbon-overview",
+        "parallel-processor-fan",
+        "3d-rgb-channel-cube",
+        "module-zoom-trapezoid",
+        "bottom-right-icon-legend"
+      ],
+      "spec_path": "specs/cvf25_det_11.md",
+      "aspect_ratio": "2.58:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Gamrian_Beyond_RGB_Adaptive_Parallel_Processing_for_RAW_Object_Detection_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_12",
+      "title": "Point-Supervised Oriented Object Detector with Spatial Layout Losses",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "oriented-detection",
+        "remote-sensing"
+      ],
+      "role": [
+        "pipeline_overview",
+        "training_protocol"
+      ],
+      "layout_skeleton": [
+        "dual-view-input-left",
+        "central-layout-loss-hub",
+        "right-consistency-bar"
+      ],
+      "color_scheme": {
+        "style": "lavender-sage-rose-pastel",
+        "primary": [
+          "#6B7FD7",
+          "#52B788"
+        ],
+        "accent": [
+          "#D96B7C",
+          "#E9C46A"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "dual-view-aerial-crops",
+        "voronoi-gaussian-diagram",
+        "vertical-rotated-label-bar",
+        "bottom-feedback-strip",
+        "heatmap-prediction-tiles"
+      ],
+      "spec_path": "specs/cvf25_det_12.md",
+      "aspect_ratio": "2.83:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Yu_Point2RBox-v2_Rethinking_Point-supervised_Oriented_Object_Detection_with_Spatial_Layout_Among_CVPR_2025_paper.html",
+        "figure_hint": "Fig.3",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_13",
+      "title": "Two-Stage Cross-View 4D Radar-Camera 3D Detector (Stage 1 BEV + Stage 2 Fusion)",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "3d-vision",
+        "radar-camera",
+        "bev"
+      ],
+      "role": [
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "two-stage-tinted-panels",
+        "dual-branch-entry-and-dual-fusion"
+      ],
+      "color_scheme": {
+        "style": "pastel-mint-lilac-sky",
+        "primary": [
+          "#5B9BD5",
+          "#6BBF8E"
+        ],
+        "accent": [
+          "#A78BFA",
+          "#F59E0B"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "two-stage-shaded-zones",
+        "3d-voxel-and-bev-icons",
+        "dual-guided-fusion-tracks",
+        "inline-abbreviation-footer",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_det_13.md",
+      "aspect_ratio": "3.32:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Zhong_CVFusion_Cross-View_Fusion_of_4D_Radar_and_Camera_for_3D_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_14",
+      "title": "Continual Domain-Adaptive Detector with Diffusion Parameter Generator & LoRA",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "diffusion"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "top-frozen-backbone-trunk",
+        "bottom-three-module-adaptation-strip"
+      ],
+      "color_scheme": {
+        "style": "steel-blue-cream-amber",
+        "primary": [
+          "#6A95C7",
+          "#D9E8F6"
+        ],
+        "accent": [
+          "#E59866",
+          "#FDEBD0"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "three-bottom-submodule-cards",
+        "lora-low-rank-triangles",
+        "diffusion-generator-box",
+        "ot-transport-matrix-grid",
+        "frozen-trainable-legend-box"
+      ],
+      "spec_path": "specs/cvf25_det_14.md",
+      "aspect_ratio": "2.21:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Li_Continual_Adaptation_Environment-Conditional_Parameter_Generation_for_Object_Detection_in_Dynamic_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_det_15",
+      "title": "Unified Open-World & Open-Vocabulary Detector with Attribute Distributions",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "object-detection",
+        "open-vocabulary",
+        "open-world"
+      ],
+      "role": [
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "three-column-prompt-encoder-distribution"
+      ],
+      "color_scheme": {
+        "style": "minimal-sky-slate-coral",
+        "primary": [
+          "#5B8DBE",
+          "#D6E6F4"
+        ],
+        "accent": [
+          "#E07A5F",
+          "#E9C46A"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "llm-prompt-response-bubbles",
+        "dual-modality-contrastive-head",
+        "attribute-similarity-matrix",
+        "jsd-distribution-curves",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_det_15.md",
+      "aspect_ratio": "3.15:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Xi_OW-OVD_Unified_Open_World_and_Open_Vocabulary_Object_Detection_CVPR_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_01",
+      "title": "SAM 2 Video Referring Segmentation with Global-Historical Aggregator",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "sam",
+        "video",
+        "referring-segmentation"
+      ],
+      "role": [
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "dual-modality-entry",
+        "two-tier-aggregator-and-mask-prior",
+        "right-memory-loop"
+      ],
+      "color_scheme": {
+        "style": "pastel-sky-butter-lavender",
+        "primary": [
+          "#5B9BD5",
+          "#9B89C8"
+        ],
+        "accent": [
+          "#F2B84B",
+          "#E07A5F"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "video-frame-stack-crops",
+        "nested-dashed-submodules",
+        "vertical-rotated-module-pills",
+        "memory-bank-feedback-loop",
+        "top-right-mini-legend"
+      ],
+      "spec_path": "specs/cvf25_seg_01.md",
+      "aspect_ratio": "2.14:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Rong_MPG-SAM_2_Adapting_SAM_2_with_Mask_Priors_and_Global_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_02",
+      "title": "Panoramic SAM 2 Adaptation with Dual-Stream Memory & Semantic Decoder",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "sam",
+        "panoramic"
+      ],
+      "role": [
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "left-data-preprocessing",
+        "center-symmetric-dual-branch-sam2",
+        "right-semantic-decoder"
+      ],
+      "color_scheme": {
+        "style": "cobalt-amber-rose-editorial",
+        "primary": [
+          "#4A8FE7",
+          "#F4A261"
+        ],
+        "accent": [
+          "#E07A5F",
+          "#E9B44C"
+        ],
+        "neutral": [
+          "#F4F6FA",
+          "#CBD5E1",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "symmetric-dual-stream-frame",
+        "frozen-trainable-top-left-key",
+        "lora-adapter-pills",
+        "color-coded-mask-thumbnails",
+        "vertical-decoder-sidebar"
+      ],
+      "spec_path": "specs/cvf25_seg_02.md",
+      "aspect_ratio": "2.80:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Zhong_OmniSAM_Omnidirectional_Segment_Anything_Model_for_UDA_in_Panoramic_Semantic_ICCV_2025_paper.html",
+        "figure_hint": "Fig.1",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_03",
+      "title": "Grounding-Guided Deformable Mask Decoder for Video Referring Segmentation",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "video",
+        "referring-segmentation"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "left-video-input-and-encoder",
+        "right-stacked-decoder-and-temporal-enhancer"
+      ],
+      "color_scheme": {
+        "style": "rose-sky-lavender-crisp",
+        "primary": [
+          "#5B9BD5",
+          "#D9777F"
+        ],
+        "accent": [
+          "#9B89C8",
+          "#F4C27F"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "video-frame-stack-crops",
+        "query-shape-badge-strip",
+        "stacked-decoder-cards",
+        "dashed-memory-shortcut",
+        "orthogonal-feedback-arrows"
+      ],
+      "spec_path": "specs/cvf25_seg_03.md",
+      "aspect_ratio": "2.27:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Liang_ReferDINO_Referring_Video_Object_Segmentation_with_Visual_Grounding_Foundations_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_04",
+      "title": "Three-Stage Instance Replay Pipeline for Continual Semantic Segmentation",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "semantic-segmentation"
+      ],
+      "role": [
+        "training_protocol",
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "three-equal-column-stages",
+        "left-to-right-replay-flow"
+      ],
+      "color_scheme": {
+        "style": "sky-peach-mint-triptych",
+        "primary": [
+          "#6FA8DC",
+          "#93C47D"
+        ],
+        "accent": [
+          "#F6B26B",
+          "#E06666"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "three-tinted-stage-panels",
+        "instance-cutout-pool",
+        "dual-network-distillation-pair",
+        "real-rgb-crop",
+        "inline-loss-callouts"
+      ],
+      "spec_path": "specs/cvf25_seg_04.md",
+      "aspect_ratio": "3.37:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Yin_Beyond_Background_Shift_Rethinking_Instance_Replay_in_Continual_Semantic_Segmentation_CVPR_2025_paper.html",
+        "figure_hint": "Fig.4",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_05",
+      "title": "Hierarchical Early-Layer Fusion & Fine-Grained Compensation for CLIP Segmentation",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "open-vocabulary",
+        "clip"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "bottom-early-fusion-trunk",
+        "top-compensation-track",
+        "right-per-class-masks"
+      ],
+      "color_scheme": {
+        "style": "lavender-mint-peach-pastel",
+        "primary": [
+          "#9E86C8",
+          "#7FC4A6"
+        ],
+        "accent": [
+          "#F3B787",
+          "#E695B8"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#334155"
+        ]
+      },
+      "primitives": [
+        "two-tier-tinted-zones",
+        "attention-map-stack",
+        "circular-operator-nodes",
+        "per-class-mask-column",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_seg_05.md",
+      "aspect_ratio": "1.77:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Sun_CLIPer_Hierarchically_Improving_Spatial_Representation_of_CLIP_for_Open-Vocabulary_Semantic_ICCV_2025_paper.html",
+        "figure_hint": "Fig.4",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_06",
+      "title": "Four-Stage Semantic & Sequential Alignment for Referring Video Segmentation",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "video",
+        "referring-segmentation",
+        "clip"
+      ],
+      "role": [
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "four-column-shaded-stages",
+        "top-right-status-legend"
+      ],
+      "color_scheme": {
+        "style": "sage-apricot-lavender-four-stage",
+        "primary": [
+          "#82B366",
+          "#6C8EBF"
+        ],
+        "accent": [
+          "#D79B00",
+          "#9673A6"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#E2E8F0",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "four-stage-tinted-columns",
+        "frozen-trainable-flame-snowflake",
+        "temporal-trajectory-frames",
+        "vertical-rotated-decoder-bars",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_seg_06.md",
+      "aspect_ratio": "2.65:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Pan_Semantic_and_Sequential_Alignment_for_Referring_Video_Object_Segmentation_CVPR_2025_paper.html",
+        "figure_hint": "Fig.3",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_07",
+      "title": "Two-Tier CLIP Patch Correlation Reconstruction for Open-Vocab Segmentation",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "open-vocabulary",
+        "clip"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "top-overall-pipeline-dashed",
+        "bottom-dual-zoom-panels"
+      ],
+      "color_scheme": {
+        "style": "teal-cobalt-amber-dashed",
+        "primary": [
+          "#2D7891",
+          "#3B82F6"
+        ],
+        "accent": [
+          "#E07A5F",
+          "#F2B84B"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "three-dashed-rounded-panels",
+        "similarity-heatmap-matrices",
+        "region-mask-overlay-crops",
+        "token-embedding-strip",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_seg_07.md",
+      "aspect_ratio": "2.05:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Zhang_CorrCLIP_Reconstructing_Patch_Correlations_in_CLIP_for_Open-Vocabulary_Semantic_Segmentation_ICCV_2025_paper.html",
+        "figure_hint": "Fig.3",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_08",
+      "title": "Self-Supervised Segment-Based Feature Rectification for Semantic Segmentation",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "semantic-segmentation",
+        "sam"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "left-extraction-and-rectification",
+        "right-mechanism-zoom-panel"
+      ],
+      "color_scheme": {
+        "style": "warm-cream-emerald-amber",
+        "primary": [
+          "#1B928A",
+          "#7BCC8C"
+        ],
+        "accent": [
+          "#E69F00",
+          "#D95D39"
+        ],
+        "neutral": [
+          "#FAF5E8",
+          "#E5DFD0",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "warm-parchment-stage-backdrop",
+        "foundation-model-selector-stack",
+        "feature-rectification-heatmap",
+        "occlusion-distance-comparison-panel",
+        "frozen-trainable-mini-legend"
+      ],
+      "spec_path": "specs/cvf25_seg_08.md",
+      "aspect_ratio": "3.09:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Zheng_CoralSRT_Revisiting_Coral_Reef_Semantic_Segmentation_by_Feature_Rectification_via_ICCV_2025_paper.html",
+        "figure_hint": "Fig.3",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_09",
+      "title": "Two-Panel Context-Aware Video Instance Segmentation & Matching",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "video",
+        "instance-segmentation"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "two-column-extraction-and-temporal-matching",
+        "vertical-dashed-frame-divider"
+      ],
+      "color_scheme": {
+        "style": "sky-mint-peach-clean",
+        "primary": [
+          "#64B5F6",
+          "#81C784"
+        ],
+        "accent": [
+          "#F4A261",
+          "#BA68C8"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#334155"
+        ]
+      },
+      "primitives": [
+        "two-subpanel-ab-layout",
+        "silhouette-instance-icons",
+        "color-coded-query-dots",
+        "hungarian-matching-blocks",
+        "bottom-left-operator-legend"
+      ],
+      "spec_path": "specs/cvf25_seg_09.md",
+      "aspect_ratio": "2.29:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Lee_CAVIS_Context-Aware_Video_Instance_Segmentation_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_10",
+      "title": "Hierarchical RGB-D Segmentation Backbone with Geometry Self-Attention Zoom-In",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "semantic-segmentation",
+        "rgbd"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "top-four-stage-hierarchical-backbone",
+        "bottom-dual-micro-zoom-panels"
+      ],
+      "color_scheme": {
+        "style": "butter-cream-sage-rose",
+        "primary": [
+          "#E9C46A",
+          "#6A994E"
+        ],
+        "accent": [
+          "#BC4749",
+          "#5B8DBE"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "four-stage-resolution-header",
+        "macro-to-micro-zoom-panels",
+        "orthogonal-residual-rail",
+        "axial-geometry-attention-flow",
+        "inline-operator-legend"
+      ],
+      "spec_path": "specs/cvf25_seg_10.md",
+      "aspect_ratio": "2.37:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Yin_DFormerv2_Geometry_Self-Attention_for_RGBD_Semantic_Segmentation_CVPR_2025_paper.html",
+        "figure_hint": "Fig.4",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_11",
+      "title": "Two-Stage Semi-Supervised Instance Segmentation with SAM Structural Distillation",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "instance-segmentation",
+        "sam",
+        "semi-supervised"
+      ],
+      "role": [
+        "training_protocol",
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "left-pretrain-teacher-stage",
+        "right-semi-supervised-student-stage"
+      ],
+      "color_scheme": {
+        "style": "lavender-sky-crimson-minimal",
+        "primary": [
+          "#9B89C8",
+          "#7DA7D9"
+        ],
+        "accent": [
+          "#DC2626",
+          "#64748B"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "two-stage-horizontal-split",
+        "correlation-matrix-heatmaps",
+        "ema-dashed-vertical-link",
+        "pseudo-label-refinement-box",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_seg_11.md",
+      "aspect_ratio": "2.17:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Yoon_S4M_Boosting_Semi-Supervised_Instance_Segmentation_with_SAM_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_12",
+      "title": "Space-Time Perceptive Clues & Temporal Affinity for Satellite Segmentation",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "remote-sensing",
+        "weakly-supervised",
+        "video"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "top-temporal-spatial-pipeline",
+        "bottom-dual-mechanism-zooms"
+      ],
+      "color_scheme": {
+        "style": "rose-mint-lavender-multi-panel",
+        "primary": [
+          "#E07A8C",
+          "#52B788"
+        ],
+        "accent": [
+          "#7B68EE",
+          "#F4A261"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "satellite-time-series-stack",
+        "vertical-transformer-block-columns",
+        "cluster-scatter-update-diagram",
+        "affinity-matrix-propagation",
+        "three-labeled-subpanels"
+      ],
+      "spec_path": "specs/cvf25_seg_12.md",
+      "aspect_ratio": "1.87:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Zhu_Exact_Exploring_Space-Time_Perceptive_Clues_for_Weakly_Supervised_Satellite_Image_CVPR_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_13",
+      "title": "Three-Panel Auto-Prompt SAM Architecture for Volumetric Medical Segmentation",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "sam",
+        "medical",
+        "3d-vision"
+      ],
+      "role": [
+        "module_architecture",
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "three-equal-vertical-panels-abc",
+        "bottom-to-top-and-top-to-bottom-streams"
+      ],
+      "color_scheme": {
+        "style": "peach-mint-sky-medical",
+        "primary": [
+          "#F4A261",
+          "#81C784"
+        ],
+        "accent": [
+          "#64B5F6",
+          "#A78BFA"
+        ],
+        "neutral": [
+          "#FFFFFF",
+          "#F8FAFC",
+          "#334155"
+        ]
+      },
+      "primitives": [
+        "three-vertical-module-panels",
+        "3d-medical-slice-stack",
+        "multi-scale-decoder-skip-ladder",
+        "token-embedding-squares",
+        "adapter-inserted-attention-stack"
+      ],
+      "spec_path": "specs/cvf25_seg_13.md",
+      "aspect_ratio": "2.70:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Xie_MaskSAM_Auto-prompt_SAM_with_Mask_Classification_for_Volumetric_Medical_Image_ICCV_2025_paper.html",
+        "figure_hint": "Fig.3",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_14",
+      "title": "Frequency Feature Rectification & False Token Selection for Weakly Supervised Segmentation",
+      "venue": "CVPR",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "semantic-segmentation",
+        "weakly-supervised",
+        "frequency"
+      ],
+      "role": [
+        "pipeline_overview",
+        "module_architecture"
+      ],
+      "layout_skeleton": [
+        "left-encoder-and-dual-heads",
+        "right-stacked-frequency-and-token-zooms"
+      ],
+      "color_scheme": {
+        "style": "pastel-rose-mint-lavender",
+        "primary": [
+          "#E5989B",
+          "#81C784"
+        ],
+        "accent": [
+          "#7E57C2",
+          "#D95D39"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "frequency-spectrogram-crops",
+        "cam-heatmap-comparisons",
+        "dual-zoom-callout-panels",
+        "red-supervision-arrows",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_seg_14.md",
+      "aspect_ratio": "1.74:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Yang_FFR_Frequency_Feature_Rectification_for_Weakly_Supervised_Semantic_Segmentation_CVPR_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    },
+    {
+      "id": "cvf25_seg_15",
+      "title": "Conformal-Calibrated Foundational Segmentation Framework (Top Overview + Bottom Zoom)",
+      "venue": "ICCV",
+      "year": 2025,
+      "domain": [
+        "cv",
+        "computer-vision",
+        "segmentation",
+        "sam",
+        "semi-supervised"
+      ],
+      "role": [
+        "training_protocol",
+        "pipeline_overview"
+      ],
+      "layout_skeleton": [
+        "top-semi-supervised-overview",
+        "bottom-zoomed-calibrated-inference"
+      ],
+      "color_scheme": {
+        "style": "royal-blue-coral-slate",
+        "primary": [
+          "#1D4ED8",
+          "#60A5FA"
+        ],
+        "accent": [
+          "#DC2626",
+          "#F59E0B"
+        ],
+        "neutral": [
+          "#F8FAFC",
+          "#CBD5E1",
+          "#1E293B"
+        ]
+      },
+      "primitives": [
+        "macro-ribbon-plus-zoom-box",
+        "3d-encoder-decoder-trapezoids",
+        "probability-quantile-curves",
+        "lock-icon-frozen-trained-legend",
+        "real-rgb-crop"
+      ],
+      "spec_path": "specs/cvf25_seg_15.md",
+      "aspect_ratio": "1.76:1",
+      "column_fit": "double",
+      "remote": {
+        "provider": "cvf",
+        "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Chen_ConformalSAM_Unlocking_the_Potential_of_Foundational_Segmentation_Models_in_Semi-Supervised_ICCV_2025_paper.html",
+        "figure_hint": "Fig.2",
+        "license_note": "Original text-only figsmith visual gene card under MIT License; source CVF figure remains copyright of original authors."
+      }
+    }
+  ]
+}
