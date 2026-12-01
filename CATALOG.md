@@ -3,7 +3,7 @@
 > 本文档由 `scripts/render_catalog.py --out-md` 自动生成，与 [registry.json](skills/figbricks/library/registry.json) 实时同步。
 > 当前收录：**46 个通用模块**（**32 个 Layer 1 最小原子** + **14 个 Layer 2 组合配方**）。
 
-- 交互式浏览器图鉴：[docs/index.html](docs/index.html)（支持实时搜索、5 套主题换肤、一键复制 SVG / 下载 `.svg` / 导出给其他 AI / 拖拽添加自定义素材）
+- 在线交互式浏览器图鉴：[https://niuye230-commits.github.io/figsmith/](https://niuye230-commits.github.io/figsmith/)（支持实时搜索、5 套主题换肤、一键复制 SVG / 下载 `.svg` / 导出给其他 AI / 拖拽添加自定义素材；本地离线版：[docs/index.html](docs/index.html)）
 - 静态总览图：[docs/catalog_preview.png](docs/catalog_preview.png)
 - 查看任意模块详细 JSON 参数：`python3 skills/figbricks/scripts/search_bricks.py --show <brick_id>`
 

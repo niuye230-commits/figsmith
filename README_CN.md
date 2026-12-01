@@ -6,6 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-green.svg)](pyproject.toml)
 [![Agent Skills Standard](https://img.shields.io/badge/Agent%20Skills-agentskills.io-purple.svg)](skills/figsmith/SKILL.md)
 [![Built-in Style Cards](https://img.shields.io/badge/Visual%20Gene%20Cards-42%20CV%2FML-teal.svg)](skills/figsmith/registries/manifest.json)
+[![在线积木图鉴](https://img.shields.io/badge/在线交互图鉴-46%20个%20SVG%20积木-2563eb.svg)](https://niuye230-commits.github.io/figsmith/)
 
 [English](README.md) | [简体中文](README_CN.md)
 
@@ -40,7 +41,9 @@
 ![NeurIPS SFT 与 DPO 对齐协议示例](examples/ml_rlhf_protocol/preview.png)
 
 ### 3. 内置 `figbricks` 模块化 SVG 组件库（46 个通用积木）
-> 查阅全部 **32 个 Layer-1 原子原语 + 14 个 Layer-2 组合配方**：[模块手册 (`CATALOG.md`)](CATALOG.md) · [交互式图鉴 (`docs/index.html`)](docs/index.html) · [静态总览图 (`docs/catalog_preview.png`)](docs/catalog_preview.png)
+> **在线交互式积木图鉴**：**[https://niuye230-commits.github.io/figsmith/](https://niuye230-commits.github.io/figsmith/)**（支持关键词检索、5 套学术主题实时换肤、一键复制/下载 SVG）
+>
+> **32 个 Layer-1 原子原语 + 14 个 Layer-2 组合配方**：[模块手册 (`CATALOG.md`)](CATALOG.md) · [静态总览图](docs/catalog_preview.png) · [本地离线网页](docs/index.html)
 >
 > 当参考图或新论文架构出现库中暂未收录的通用原语时，可自动沉淀到用户叠加层 `~/.cache/figsmith/user_bricks/`，升级技能不丢自建积木。
 

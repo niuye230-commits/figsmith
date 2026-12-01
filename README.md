@@ -6,6 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-green.svg)](pyproject.toml)
 [![Agent Skills Standard](https://img.shields.io/badge/Agent%20Skills-agentskills.io-purple.svg)](skills/figsmith/SKILL.md)
 [![Built-in Style Cards](https://img.shields.io/badge/Visual%20Gene%20Cards-42%20CV%2FML-teal.svg)](skills/figsmith/registries/manifest.json)
+[![Interactive Bricks Gallery](https://img.shields.io/badge/Live%20Gallery-46%20SVG%20Bricks-2563eb.svg)](https://niuye230-commits.github.io/figsmith/)
 
 [English](README.md) | [简体中文](README_CN.md)
 
@@ -40,7 +41,9 @@ Most academic figure tools either require paid external `OPENAI_API_KEY` / `GOOG
 ![NeurIPS SFT and DPO Protocol Example](examples/ml_rlhf_protocol/preview.png)
 
 ### 3. Bundled `figbricks` Modular SVG Component Library (46 Bricks)
-> Browse all **32 Layer-1 Atomic Primitives + 14 Layer-2 Composite Recipes**: [CATALOG.md](CATALOG.md) · [Interactive HTML Gallery (`docs/index.html`)](docs/index.html) · [Visual Overview (`docs/catalog_preview.png`)](docs/catalog_preview.png)
+> **Live Interactive Web Gallery**: **[https://niuye230-commits.github.io/figsmith/](https://niuye230-commits.github.io/figsmith/)** (search, switch 5 academic themes, copy/download crisp SVG, or preview custom uploads)
+>
+> **32 Layer-1 Atomic Primitives + 14 Layer-2 Composite Recipes**: [CATALOG.md](CATALOG.md) · [Static Preview](docs/catalog_preview.png) · [Local Offline HTML](docs/index.html)
 >
 > Missing primitives encountered during figure authoring or reference ingestion can be harvested cleanly into your persistent user overlay (`~/.cache/figsmith/user_bricks/`) without mutating built-in skill files.
 
