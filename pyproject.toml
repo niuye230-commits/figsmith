@@ -7,7 +7,7 @@ name = "figsmith"
 version = "0.1.0"
 description = "Zero-API-key, cross-platform Agent Skill for publication-grade editable research figures (Figma, native PPTX, SVG)."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.10"
 keywords = ["agent-skills", "academic-figures", "pptx", "figma", "svg", "scientific-illustration"]
 dependencies = [
@@ -26,6 +26,12 @@ dev = [
     "jsonschema>=4.22.0",
     "PyYAML>=6.0.0",
 ]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.uv]
+package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
