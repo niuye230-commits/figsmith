@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Rebuild interactive FigBricks gallery
-        run: python3 skills/figbricks/scripts/build_gallery.py --out docs/index.html
+        run: python3 skills/figbricks/scripts/build_gallery.py --out-html docs/index.html
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

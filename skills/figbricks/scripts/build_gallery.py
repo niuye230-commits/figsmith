@@ -827,7 +827,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           renderGrid();
-          if (STATE.activeBrick) openDetail(STATE.activeBrick);
+          if (STATE.activeBrick && $("detailModal").classList.contains("open")) {
+            openDetail(STATE.activeBrick);
+          }
         };
         tb.appendChild(btn);
       }
@@ -868,7 +870,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       $("portsToggle").addEventListener("change", e => {
         STATE.showPorts = e.target.checked;
         renderGrid();
-        if (STATE.activeBrick) openDetail(STATE.activeBrick);
+        if (STATE.activeBrick && $("detailModal").classList.contains("open")) {
+          openDetail(STATE.activeBrick);
+        }
       });
     }
 
@@ -1011,11 +1015,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       reader.readAsText(file);
     }
 
+    function closeDetail() {
+      $("detailModal").classList.remove("open");
+      STATE.activeBrick = null;
+    }
+
     $("openAddModalBtn").onclick = () => $("addModal").classList.add("open");
     $("closeAddBtn").onclick = () => $("addModal").classList.remove("open");
-    $("closeDetailBtn").onclick = () => $("detailModal").classList.remove("open");
-    $("detailModal").onclick = e => { if (e.target === $("detailModal")) $("detailModal").classList.remove("open"); };
+    $("closeDetailBtn").onclick = closeDetail;
+    $("detailModal").onclick = e => { if (e.target === $("detailModal")) closeDetail(); };
     $("addModal").onclick = e => { if (e.target === $("addModal")) $("addModal").classList.remove("open"); };
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeDetail();
+        $("addModal").classList.remove("open");
+      }
+    });
 
     const dz = $("dropZone");
     dz.onclick = () => $("fileInput").click();
