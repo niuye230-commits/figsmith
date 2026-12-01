@@ -1,0 +1,22 @@
+{
+  "id": "icon_lock",
+  "name": "Locked / Frozen Model Padlock",
+  "kind": "static",
+  "tier": "atom",
+  "category": "badge",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["lock", "frozen", "fixed", "pretrained", "stop-gradient", "badge", "atom"],
+  "description": "Closed padlock status icon indicating frozen or fixed pretrained weights.",
+  "svgPath": "static/icon_lock.svg",
+  "viewBox": [0, 0, 40, 40],
+  "defaultSize": { "w": 26, "h": 26 },
+  "preserveAspect": true,
+  "ports": {
+    "left": [0.18, 0.55],
+    "right": [0.82, 0.55],
+    "top": [0.5, 0.12],
+    "bottom": [0.5, 0.9]
+  },
+  "themeTokens": ["stroke", "primary_light", "primary"],
+  "provenance": { "source": "cvf25_seg_15, cvf25_seg_08" }
+}

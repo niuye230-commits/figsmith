@@ -1,0 +1,62 @@
+{
+  "id": "conv_bn_pair",
+  "name": "Conv + Batch Norm Vertical Pair Recipe",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml"],
+  "tags": ["conv", "batch norm", "bn", "vertical", "layer", "resnet", "recipe", "composite"],
+  "description": "Reference composite placing two vertical atomic rect_block strips side-by-side (e.g. Conv | Batch Norm).",
+  "defaultSize": { "w": 56, "h": 170 },
+  "ports": {
+    "left": [0.02, 0.5],
+    "right": [0.98, 0.5],
+    "top": [0.5, 0.01],
+    "bottom": [0.5, 0.99]
+  },
+  "paramsSchema": {
+    "label_1": { "type": "string", "default": "Conv" },
+    "label_2": { "type": "string", "default": "Batch Norm" },
+    "color_1": { "type": "string", "default": "#BDD7EE" },
+    "color_2": { "type": "string", "default": "#D8EAD3" },
+    "font_size": { "type": "number", "default": 13.0 }
+  },
+  "recipe": {
+    "bricks": [
+      {
+        "id": "strip_1",
+        "brick": "rect_block",
+        "x": 0,
+        "y": 0,
+        "w": 30,
+        "h": 170,
+        "params": {
+          "title": "{{label_1|Conv}}",
+          "orientation": "vertical",
+          "radius": 1.5,
+          "stroke_width": 1.35,
+          "font_size": 13.0,
+          "fill": "{{color_1|#BDD7EE}}",
+          "stroke": "{{stroke}}"
+        }
+      },
+      {
+        "id": "strip_2",
+        "brick": "rect_block",
+        "x": 28,
+        "y": 0,
+        "w": 28,
+        "h": 170,
+        "params": {
+          "title": "{{label_2|Batch Norm}}",
+          "orientation": "vertical",
+          "radius": 1.5,
+          "stroke_width": 1.35,
+          "font_size": 13.0,
+          "fill": "{{color_2|#D8EAD3}}",
+          "stroke": "{{stroke}}"
+        }
+      }
+    ]
+  }
+}

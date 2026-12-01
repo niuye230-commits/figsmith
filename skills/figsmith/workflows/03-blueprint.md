@@ -43,5 +43,17 @@ Present a crisp, scannable blueprint containing:
      or direct vector compilation.
    - Claude Code / Desktop: proceed directly from approved blueprint to Scene IR
      vector compilation (and optionally render 2 SVG layout variants for choice).
+   - **Modular Vector Acceleration (`figbricks` companion)**: if `figbricks` is
+     installed, run `search_bricks.py` to map each blueprint module to existing
+     Layer-1 Atoms / Layer-2 Composites. Triage any uncovered element cleanly:
+     - **Reusable missing primitive**: propose creating a generic atom/composite
+       in `~/.cache/figsmith/user_bricks/` first (auto-growing the library!) before
+       assembling `assembly.json`.
+     - **One-off bespoke shape**: use `raw_svg` escape hatch inside `assembly.json`
+       (or add a local custom `svg` node in `scene.json`) instead of polluting the
+       reusable library.
+     - Compile via `assemble_figure.py` → bridge via Native-First
+       `assembly_to_scene.py` to `scene.json` v1 (keeps `rect_block` boxes, text,
+       subscripts, and images natively editable in PPTX & Figma!).
 
 Wait for user approval (or requested edits) before entering Mode 4.

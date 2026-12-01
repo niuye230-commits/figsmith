@@ -18,7 +18,7 @@
 **FigSmith** 从第一天起就坚持 **订阅原生（Subscription-Native）** 与 **原生可编辑优先（Editable-First）**：
 
 - **零外部 API Key**：直接复用你已经订阅的 **Antigravity**、**OpenAI Codex** 或 **Claude Code**，由当前宿主大模型担任规划师、美学审校与视觉质检员，零额外账单。
-- **内置 42 份高质量 CV/ML 视觉基因卡（全库 < 1 MB，离线可用）**：含 **12 份经典 CV/ML 架构原型** + **30 份从 CVPR 2025 / ICCV 2025 检测与分割顶会论文精拆提炼的四维视觉基因卡**（纯文本原创分析，零第三方版权原图入库）。
+- **内置 42 份高质量视觉基因卡 + 46 个模块化 SVG 积木（全库 < 1.5 MB，离线可用）**：含 **12 份经典 CV/ML 架构原型** + **30 份 CVPR/ICCV 2025 顶会视觉基因卡**，并默认打包安装 **[`figbricks`](skills/figbricks/SKILL.md) 模块化组件库**（**32 个 Layer-1 原子积木 + 14 个 Layer-2 组合配方**，缺口模块自动沉淀至 `~/.cache/figsmith/user_bricks/` 用户叠加层）。
 - **按需单格式输出（不浪费算力）**：在蓝图确认阶段由你自由勾选只要 **`PPTX`**、**`Figma`** 还是 **`图片（SVG+PNG）`**，绝不默认强行三端全出。
 - **真正的跨平台原生可编辑（macOS / Linux / Windows 全兼容）**：
   - **跨平台原生 `.pptx`**：卡片框、虚线分区、文本框（强制 `<a:noAutofit/>` 防缩字）、公式上下标 `runs` 与直线箭头编译为 PowerPoint 原生 DrawingML 形状；复杂矢量图通过微软官方 `[MS-ODRAWXML]` **`asvg:svgBlip`** 无损内嵌原始 SVG + 3× PNG 兜底——**彻底告别 Windows/COM 依赖**。
@@ -39,6 +39,11 @@
 
 ![NeurIPS SFT 与 DPO 对齐协议示例](examples/ml_rlhf_protocol/preview.png)
 
+### 3. 内置 `figbricks` 模块化 SVG 组件库（46 个通用积木）
+> 查阅全部 **32 个 Layer-1 原子原语 + 14 个 Layer-2 组合配方**：[模块手册 (`CATALOG.md`)](CATALOG.md) · [交互式图鉴 (`docs/index.html`)](docs/index.html) · [静态总览图 (`docs/catalog_preview.png`)](docs/catalog_preview.png)
+>
+> 当参考图或新论文架构出现库中暂未收录的通用原语时，可自动沉淀到用户叠加层 `~/.cache/figsmith/user_bricks/`，升级技能不丢自建积木。
+
 ---
 
 ## 60 秒安装教程
@@ -58,8 +63,12 @@ cd figsmith
 # 1. 先预演确认安装路径（dry-run 不修改任何文件）
 python3 installers/install.py --target auto --scope global --dry-run
 
-# 2. 自动探测本机已安装的宿主（Antigravity / Codex / Claude Code）并全局安装
+# 2. 自动探测本机已安装的宿主（Antigravity / Codex / Claude Code）并一键全局安装 figsmith + figbricks 套件
 python3 installers/install.py --target auto --scope global
+
+# 可选：也可以按需只安装其中任意一个 Skill
+python3 installers/install.py --target auto --scope global --skill figsmith   # 或 --without-bricks
+python3 installers/install.py --target auto --scope global --skill figbricks
 
 # 或者指定单个宿主安装：
 python3 installers/install.py --target antigravity --scope global

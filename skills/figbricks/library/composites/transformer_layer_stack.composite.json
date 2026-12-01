@@ -1,0 +1,33 @@
+{
+  "id": "transformer_layer_stack",
+  "name": "Transformer Decoder / Layer Stack Recipe (3 Rects + Arrows)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml", "nlp"],
+  "tags": ["transformer", "decoder", "self-attention", "cross-attention", "ffn", "stack", "layer", "recipe", "composite"],
+  "description": "Reference composite stacking three atomic rect_block layers (Self-Attention -> Cross-Attention -> FFN) wired vertically inside a dashed xL frame.",
+  "defaultSize": { "w": 168, "h": 156 },
+  "ports": { "left": [0.02, 0.5], "right": [0.98, 0.5], "top": [0.5, 0.02], "bottom": [0.5, 0.98] },
+  "paramsSchema": {
+    "header": { "type": "string", "default": "Transformer Layer ×L" },
+    "l1": { "type": "string", "default": "Self-Attention" },
+    "l2": { "type": "string", "default": "Cross-Attention" },
+    "l3": { "type": "string", "default": "FFN" }
+  },
+  "recipe": {
+    "groups": [
+      { "id": "t_frame", "label": "{{header|Transformer Layer ×L}}", "labelPosition": "top-left", "x": 2, "y": 2, "w": 164, "h": 152, "r": 10, "fill": "{{surface}}", "stroke": "{{stroke}}", "dashed": true }
+    ],
+    "bricks": [
+      { "id": "sa", "brick": "rect_block", "x": 16, "y": 34, "w": 136, "h": 26, "params": { "title": "{{l1|Self-Attention}}", "radius": 5, "font_size": 11.0, "fill": "{{primary_light}}", "stroke": "{{primary}}" } },
+      { "id": "ca", "brick": "rect_block", "x": 16, "y": 76, "w": 136, "h": 26, "params": { "title": "{{l2|Cross-Attention}}", "radius": 5, "font_size": 11.0, "fill": "{{accent_light}}", "stroke": "{{accent}}" } },
+      { "id": "ffn", "brick": "rect_block", "x": 16, "y": 118, "w": 136, "h": 26, "params": { "title": "{{l3|FFN}}", "radius": 5, "font_size": 11.0, "fill": "{{secondary_light}}", "stroke": "{{secondary}}" } }
+    ],
+    "connectors": [
+      { "id": "c1", "from": "sa.bottom", "to": "ca.top", "route": "straight", "strokeWidth": 1.4, "color": "{{stroke}}" },
+      { "id": "c2", "from": "ca.bottom", "to": "ffn.top", "route": "straight", "strokeWidth": 1.4, "color": "{{stroke}}" }
+    ]
+  },
+  "provenance": { "source": "cvf25_det_01, cvf25_det_03, cvf25_det_04, cvf25_seg_13" }
+}

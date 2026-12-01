@@ -1,0 +1,27 @@
+{
+  "id": "stacked_frame",
+  "name": "Atomic Stacked Repeating Frame (×N)",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "container",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["stacked", "frame", "container", "N blocks", "repeat", "backbone", "atom"],
+  "description": "Layered repeating rounded container frame indicating N repeated stages or blocks.",
+  "generator": "stacked_frame",
+  "defaultSize": { "w": 240, "h": 140 },
+  "preserveAspect": false,
+  "ports": {
+    "left": [0.01, 0.53],
+    "right": [0.95, 0.53],
+    "top": [0.48, 0.08],
+    "bottom": [0.48, 0.99]
+  },
+  "paramsSchema": {
+    "stacks": { "type": "integer", "default": 3 },
+    "title": { "type": "string", "default": "Backbone Block" },
+    "count_label": { "type": "string", "default": "N blocks" },
+    "fill": { "type": "string", "default": "" },
+    "stroke": { "type": "string", "default": "" }
+  },
+  "themeTokens": ["surface_alt", "stroke", "text"]
+}

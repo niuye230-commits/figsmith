@@ -1,0 +1,20 @@
+{
+  "id": "icon_database",
+  "name": "Memory Bank / Dataset Cylinder",
+  "kind": "static",
+  "category": "icon",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["database", "memory", "bank", "queue", "dataset", "corpus", "knowledge", "rag"],
+  "description": "Layered cylinder icon representing a dataset, memory bank, feature queue, or retrieval index.",
+  "svgPath": "static/icon_database.svg",
+  "viewBox": [0, 0, 60, 68],
+  "defaultSize": { "w": 48, "h": 54 },
+  "preserveAspect": true,
+  "ports": {
+    "left": [0.13, 0.5],
+    "right": [0.87, 0.5],
+    "top": [0.5, 0.09],
+    "bottom": [0.5, 0.93]
+  },
+  "themeTokens": ["primary_light", "primary", "surface"]
+}

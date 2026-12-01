@@ -1,0 +1,55 @@
+{
+  "id": "diagonal_bar_stack",
+  "name": "Diagonal 3D Feature Bar Array Recipe (3 Bars)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml"],
+  "tags": ["diagonal", "3d", "feature", "bar", "token", "correlation", "cuboid", "recipe", "composite"],
+  "description": "Reference composite placing three parallel 45-degree receding diagonal cuboid_3d feature bars side-by-side (e.g. DINO/SAM spatial feature tokens).",
+  "defaultSize": { "w": 116, "h": 62 },
+  "ports": {
+    "left": [0.04, 0.55],
+    "right": [0.96, 0.45],
+    "top": [0.5, 0.06],
+    "bottom": [0.5, 0.94]
+  },
+  "paramsSchema": {
+    "color": { "type": "string", "default": "{{primary_mid}}" }
+  },
+  "recipe": {
+    "bricks": [
+      {
+        "id": "bar_1",
+        "brick": "cuboid_3d",
+        "x": 2,
+        "y": 2,
+        "w": 62,
+        "h": 58,
+        "params": { "orientation": "diagonal", "face_size": 12, "color": "{{color}}" }
+      },
+      {
+        "id": "bar_2",
+        "brick": "cuboid_3d",
+        "x": 20,
+        "y": 2,
+        "w": 62,
+        "h": 58,
+        "params": { "orientation": "diagonal", "face_size": 12, "color": "{{color}}" }
+      },
+      {
+        "id": "bar_3",
+        "brick": "cuboid_3d",
+        "x": 52,
+        "y": 2,
+        "w": 62,
+        "h": 58,
+        "params": { "orientation": "diagonal", "face_size": 12, "color": "{{color}}" }
+      }
+    ],
+    "annotations": [
+      { "id": "dots", "text": "...", "x": 46, "y": 52, "size": 12.0, "weight": "bold" }
+    ]
+  },
+  "provenance": { "source": "cvf25_new_op_sam" }
+}

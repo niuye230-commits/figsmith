@@ -1,0 +1,20 @@
+{
+  "id": "op_concat",
+  "name": "Channel Concatenation",
+  "kind": "static",
+  "category": "operator",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["concat", "concatenate", "fuse", "fusion", "merge", "operator"],
+  "description": "Circular feature/channel concatenation operator showing two merged feature streams.",
+  "svgPath": "static/op_concat.svg",
+  "viewBox": [0, 0, 44, 44],
+  "defaultSize": { "w": 34, "h": 34 },
+  "preserveAspect": true,
+  "ports": {
+    "left": [0.05, 0.5],
+    "right": [0.95, 0.5],
+    "top": [0.5, 0.05],
+    "bottom": [0.5, 0.95]
+  },
+  "themeTokens": ["primary_light", "primary", "accent"]
+}

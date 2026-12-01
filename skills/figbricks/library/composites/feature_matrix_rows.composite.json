@@ -1,0 +1,37 @@
+{
+  "id": "feature_matrix_rows",
+  "name": "Stacked Feature Matrix Rows Recipe (5 Rects)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml"],
+  "tags": ["matrix", "feature", "prototype", "class center", "instance", "rows", "bank", "recipe", "composite"],
+  "description": "Reference composite stacking thin horizontal atomic rect_block rows with a centered matrix dimension label (e.g. M x d, C x d).",
+  "defaultSize": { "w": 114, "h": 62 },
+  "ports": {
+    "left": [0.02, 0.5],
+    "right": [0.98, 0.5],
+    "top": [0.5, 0.03],
+    "bottom": [0.5, 0.97]
+  },
+  "paramsSchema": {
+    "dim_label": { "type": "string", "default": "M × d" },
+    "c1": { "type": "string", "default": "#D8EAD3" },
+    "c2": { "type": "string", "default": "#FFFDF7" },
+    "c3": { "type": "string", "default": "#FCE4D6" },
+    "c4": { "type": "string", "default": "#D9E8FB" },
+    "c5": { "type": "string", "default": "#FCE8A6" }
+  },
+  "recipe": {
+    "bricks": [
+      { "id": "r1", "brick": "rect_block", "x": 1, "y": 1, "w": 112, "h": 14, "params": { "title": "", "radius": 0, "stroke_width": 0.95, "fill": "{{c1|#D8EAD3}}", "stroke": "{{stroke}}" } },
+      { "id": "r2", "brick": "rect_block", "x": 1, "y": 12.5, "w": 112, "h": 14, "params": { "title": "", "radius": 0, "stroke_width": 0.95, "fill": "{{c2|#FFFDF7}}", "stroke": "{{stroke}}" } },
+      { "id": "r3", "brick": "rect_block", "x": 1, "y": 24, "w": 112, "h": 14, "params": { "title": "", "radius": 0, "stroke_width": 0.95, "fill": "{{c3|#FCE4D6}}", "stroke": "{{stroke}}" } },
+      { "id": "r4", "brick": "rect_block", "x": 1, "y": 35.5, "w": 112, "h": 14, "params": { "title": "", "radius": 0, "stroke_width": 0.95, "fill": "{{c4|#D9E8FB}}", "stroke": "{{stroke}}" } },
+      { "id": "r5", "brick": "rect_block", "x": 1, "y": 47, "w": 112, "h": 14, "params": { "title": "", "radius": 0, "stroke_width": 0.95, "fill": "{{c5|#FCE8A6}}", "stroke": "{{stroke}}" } }
+    ],
+    "annotations": [
+      { "id": "dim_txt", "text": "{{dim_label|M × d}}", "x": 57, "y": 31, "size": 12.5, "weight": "bold", "align": "middle" }
+    ]
+  }
+}

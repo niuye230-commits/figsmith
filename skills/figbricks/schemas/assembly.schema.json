@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://figbricks.dev/schemas/assembly.schema.json",
+  "title": "FigBricks Declarative Figure Assembly Schema",
+  "type": "object",
+  "required": ["version", "id", "title", "canvas", "bricks"],
+  "properties": {
+    "version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "canvas": {
+      "type": "object",
+      "required": ["w", "h"],
+      "properties": {
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 },
+        "background": { "type": "string", "default": "#FFFFFF" },
+        "padding": { "type": "number", "minimum": 0, "default": 16 }
+      },
+      "additionalProperties": false
+    },
+    "theme": {
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "properties": {
+            "preset": { "type": "string" },
+            "overrides": {
+              "type": "object",
+              "additionalProperties": { "type": "string" }
+            }
+          },
+          "additionalProperties": false
+        }
+      ],
+      "default": "cvpr_blue"
+    },
+    "palettes": {
+      "type": "object",
+      "description": "Named sub-palettes (e.g. 'branch_a', 'branch_b', 'supervision') for per-brick color overrides.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "type": "string" }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "x", "y", "w", "h"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "w": { "type": "number", "exclusiveMinimum": 0 },
+          "h": { "type": "number", "exclusiveMinimum": 0 },
+          "r": { "type": "number", "minimum": 0, "default": 12 },
+          "fill": { "type": "string" },
+          "stroke": { "type": "string" },
+          "dashed": { "type": "boolean", "default": true },
+          "palette": { "type": "string" },
+          "labelPosition": {
+            "type": "string",
+            "enum": ["top-left", "top-center", "bottom-center"],
+            "default": "top-left"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "bricks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "brick", "x", "y"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "brick": { "type": "string", "minLength": 1 },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "w": { "type": "number", "exclusiveMinimum": 0 },
+          "h": { "type": "number", "exclusiveMinimum": 0 },
+          "palette": { "type": "string" },
+          "themeOverrides": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "caption": {
+            "type": "string",
+            "description": "Optional external label rendered cleanly below the brick."
+          },
+          "captionOffset": { "type": "number", "default": 16 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "connectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "id": { "type": "string" },
+          "from": {
+            "type": "string",
+            "description": "Brick port reference 'brickId.portName' (e.g. 'enc.right') or literal 'x,y'."
+          },
+          "to": {
+            "type": "string",
+            "description": "Brick port reference 'brickId.portName' (e.g. 'dec.left') or literal 'x,y'."
+          },
+          "route": {
+            "type": "string",
+            "enum": ["straight", "orthogonal", "hv", "vh", "curved"],
+            "default": "orthogonal"
+          },
+          "via": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "type": "number" },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "style": {
+            "type": "string",
+            "enum": ["solid", "dashed", "dotted"],
+            "default": "solid"
+          },
+          "color": { "type": "string" },
+          "palette": { "type": "string" },
+          "strokeWidth": { "type": "number", "exclusiveMinimum": 0, "default": 1.8 },
+          "arrowEnd": { "type": "boolean", "default": true },
+          "arrowStart": { "type": "boolean", "default": false },
+          "label": { "type": "string" },
+          "labelOffset": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["x", "y"],
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "math": { "type": "boolean", "default": false },
+          "spans": {
+            "type": "array",
+            "description": "Rich inline text segments with optional colored pill background (`bg`), bold, italic, and math.",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "text": { "type": "string" },
+                "bold": { "type": "boolean" },
+                "italic": { "type": "boolean" },
+                "math": { "type": "boolean" },
+                "color": { "type": "string" },
+                "bg": { "type": "string" },
+                "bgStroke": { "type": "string" },
+                "size": { "type": "number" }
+              }
+            }
+          },
+          "mathBlock": {
+            "type": "object",
+            "description": "Stacked matrix/vector/fraction equation (`pmatrix`, `bmatrix`, `frac`).",
+            "properties": {
+              "prefix": { "type": "string" },
+              "suffix": { "type": "string" },
+              "kind": { "type": "string", "enum": ["pmatrix", "bmatrix", "frac"], "default": "pmatrix" },
+              "rows": { "type": "array", "items": { "type": "string" } },
+              "italic": { "type": "boolean", "default": true }
+            }
+          },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "size": { "type": "number", "default": 13 },
+          "weight": { "type": "string", "enum": ["normal", "bold"], "default": "normal" },
+          "italic": { "type": "boolean", "default": false },
+          "color": { "type": "string" },
+          "align": { "type": "string", "enum": ["start", "middle", "end"], "default": "middle" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

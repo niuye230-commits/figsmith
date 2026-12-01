@@ -1,0 +1,20 @@
+{
+  "id": "icon_camera",
+  "name": "RGB Camera / Sensor",
+  "kind": "static",
+  "category": "science_device",
+  "domains": ["cv", "robotics", "general"],
+  "tags": ["camera", "rgb", "sensor", "vision", "input", "device", "hardware"],
+  "description": "Clean vector RGB camera / optical imaging sensor icon.",
+  "svgPath": "static/icon_camera.svg",
+  "viewBox": [0, 0, 64, 52],
+  "defaultSize": { "w": 52, "h": 42 },
+  "preserveAspect": true,
+  "ports": {
+    "left": [0.06, 0.55],
+    "right": [0.94, 0.55],
+    "top": [0.5, 0.15],
+    "bottom": [0.5, 0.92]
+  },
+  "themeTokens": ["surface", "stroke", "primary_light", "primary", "accent"]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "icon_dot",
+  "name": "Query / Embedding Circle Token",
+  "kind": "static",
+  "tier": "atom",
+  "category": "icon",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["dot", "circle", "query", "embedding", "node", "point", "token", "cluster", "atom"],
+  "description": "Compact circular node representing an object query, matched embedding, or graph vertex.",
+  "svgPath": "static/icon_dot.svg",
+  "viewBox": [0, 0, 28, 28],
+  "defaultSize": { "w": 18, "h": 18 },
+  "preserveAspect": true,
+  "ports": {
+    "left": [0.12, 0.5],
+    "right": [0.88, 0.5],
+    "top": [0.5, 0.12],
+    "bottom": [0.5, 0.88]
+  },
+  "themeTokens": ["primary_light", "primary"],
+  "provenance": { "source": "cvf25_det_04, cvf25_det_08, cvf25_seg_03, cvf25_seg_09" }
+}

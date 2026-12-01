@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://figbricks.dev/schemas/brick.schema.json",
+  "title": "FigBricks Atom & Composite Metadata Schema",
+  "type": "object",
+  "required": ["id", "name", "kind", "category", "description", "defaultSize", "ports"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "description": "Unique snake_case brick identifier."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": ["static", "parametric", "composite"],
+      "description": "static = indivisible themeable SVG atom; parametric = indivisible geometric SVG generator; composite = reusable declarative recipe composed strictly of atoms."
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["atom", "composite"],
+      "description": "Architectural tier: 'atom' (indivisible primitive) or 'composite' (reusable assembly reference)."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "tensor",
+        "backbone",
+        "attention",
+        "sequence",
+        "operator",
+        "badge",
+        "icon",
+        "container",
+        "data_slot",
+        "science_device",
+        "recipe",
+        "custom"
+      ]
+    },
+    "domains": { "type": "array", "items": { "type": "string" }, "default": ["general"] },
+    "tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "description": { "type": "string", "minLength": 1 },
+    "svgPath": { "type": "string" },
+    "generator": { "type": "string" },
+    "viewBox": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "defaultSize": {
+      "type": "object",
+      "required": ["w", "h"],
+      "properties": {
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "preserveAspect": { "type": "boolean", "default": true },
+    "ports": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "number", "minimum": -0.2, "maximum": 1.2 },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "paramsSchema": { "type": "object" },
+    "themeTokens": { "type": "array", "items": { "type": "string" } },
+    "recipe": {
+      "type": "object",
+      "description": "For kind='composite': declarative sub-assembly of Tier-1 atoms in local [0..defaultSize.w, 0..defaultSize.h] coordinates.",
+      "properties": {
+        "groups": { "type": "array" },
+        "bricks": { "type": "array" },
+        "connectors": { "type": "array" },
+        "annotations": { "type": "array" }
+      }
+    },
+    "provenance": { "type": "object" }
+  },
+  "additionalProperties": true
+}

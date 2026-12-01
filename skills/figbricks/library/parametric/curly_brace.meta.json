@@ -1,0 +1,20 @@
+{
+  "id": "curly_brace",
+  "name": "Atomic Curly Brace Bracket",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "operator",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["brace", "bracket", "curly", "group", "split", "decomposition", "annotation", "atom"],
+  "description": "Clean directional curly brace pointing down, up, left, or right for grouping terms or feature splits.",
+  "generator": "curly_brace",
+  "defaultSize": { "w": 120, "h": 22 },
+  "preserveAspect": false,
+  "ports": { "left": [0.05, 0.5], "right": [0.95, 0.5], "top": [0.5, 0.05], "bottom": [0.5, 0.95] },
+  "paramsSchema": {
+    "direction": { "type": "string", "default": "down", "description": "'down', 'up', 'left', or 'right'." },
+    "stroke_width": { "type": "number", "default": 1.8 }
+  },
+  "themeTokens": ["stroke"],
+  "provenance": { "source": "cvf25_det_15, cvf25_det_09, cvf25_seg_10" }
+}

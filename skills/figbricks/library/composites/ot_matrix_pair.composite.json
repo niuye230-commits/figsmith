@@ -1,0 +1,92 @@
+{
+  "id": "ot_matrix_pair",
+  "name": "Optimal Transport Matrix Pair Recipe",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml"],
+  "tags": ["optimal transport", "ot", "cost matrix", "transport matrix", "alignment", "recipe", "composite"],
+  "description": "Reference composite combining two atomic matrix_grid bricks and an icon_block_arrow inside a dashed alignment frame.",
+  "defaultSize": { "w": 254, "h": 132 },
+  "ports": {
+    "left": [0.02, 0.5],
+    "right": [0.98, 0.5],
+    "top": [0.2, 0.02],
+    "bottom": [0.2, 0.98]
+  },
+  "recipe": {
+    "groups": [
+      {
+        "id": "ot_frame",
+        "x": 1,
+        "y": 1,
+        "w": 252,
+        "h": 130,
+        "r": 2,
+        "fill": "#FEF2EA",
+        "stroke": "{{stroke}}",
+        "dashed": true
+      }
+    ],
+    "bricks": [
+      {
+        "id": "cost_mat",
+        "brick": "matrix_grid",
+        "x": 5,
+        "y": 6,
+        "w": 96,
+        "h": 120,
+        "params": {
+          "rows": 5,
+          "cols": 4,
+          "gap": 0,
+          "row_labels": ["I_1", "I_2", "I_3", "I_4", "I_5"],
+          "col_labels": ["C_1", "C_2", "C_3", "C_4"],
+          "title": "Cost Matrix",
+          "low_color": "#D9E2EC",
+          "high_color": "#EAB308",
+          "values": [
+            [0.12, 0.72, 0.35, 0.15],
+            [0.08, 0.25, 0.14, 0.35],
+            [0.08, 0.10, 0.78, 0.14],
+            [0.85, 0.22, 0.45, 0.12],
+            [0.10, 0.12, 0.42, 0.32]
+          ]
+        }
+      },
+      {
+        "id": "ot_arrow",
+        "brick": "icon_block_arrow",
+        "x": 108,
+        "y": 54,
+        "w": 28,
+        "h": 20
+      },
+      {
+        "id": "trans_mat",
+        "brick": "matrix_grid",
+        "x": 141,
+        "y": 6,
+        "w": 108,
+        "h": 120,
+        "params": {
+          "rows": 5,
+          "cols": 4,
+          "gap": 0,
+          "row_labels": ["I_1", "I_2", "I_3", "I_4", "I_5"],
+          "col_labels": ["C_1", "C_2", "C_3", "C_4"],
+          "title": "Transport Matrix",
+          "low_color": "#D9E2EC",
+          "high_color": "#7C3A0C",
+          "values": [
+            [0.95, 0.0, 0.0, 0.0],
+            [0.0, 0.95, 0.0, 0.0],
+            [0.0, 0.0, 0.95, 0.0],
+            [0.0, 0.0, 0.95, 0.0],
+            [0.0, 0.0, 0.0, 0.95]
+          ]
+        }
+      }
+    ]
+  }
+}

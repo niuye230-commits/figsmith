@@ -1,0 +1,47 @@
+{
+  "id": "hourglass_bowtie",
+  "name": "Hourglass / Diffusion U-Net Bowtie Recipe (2 Trapezoids)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml"],
+  "tags": ["hourglass", "bowtie", "diffusion", "sd", "unet", "autoencoder", "trapezoid", "recipe", "composite"],
+  "description": "Reference composite joining two opposing vertical atomic trapezoid_block bricks into a classic hourglass / Stable Diffusion U-Net icon.",
+  "defaultSize": { "w": 76, "h": 80 },
+  "ports": { "left": [0.04, 0.5], "right": [0.96, 0.5], "top": [0.5, 0.03], "bottom": [0.5, 0.97] },
+  "paramsSchema": {
+    "label": { "type": "string", "default": "SD" }
+  },
+  "recipe": {
+    "bricks": [
+      {
+        "id": "top_half",
+        "brick": "trapezoid_block",
+        "x": 4,
+        "y": 2,
+        "w": 68,
+        "h": 34,
+        "params": { "direction": "down", "taper": 0.26, "title": "", "accent_bar": false, "fill": "{{primary_light}}", "stroke": "{{stroke}}" }
+      },
+      {
+        "id": "bot_half",
+        "brick": "trapezoid_block",
+        "x": 4,
+        "y": 44,
+        "w": 68,
+        "h": 34,
+        "params": { "direction": "up", "taper": 0.26, "title": "", "accent_bar": false, "fill": "{{primary_light}}", "stroke": "{{stroke}}" }
+      },
+      {
+        "id": "mid_badge",
+        "brick": "rect_block",
+        "x": 20,
+        "y": 30,
+        "w": 36,
+        "h": 20,
+        "params": { "title": "{{label|SD}}", "radius": 4, "font_size": 11.0, "fill": "{{white}}", "stroke": "{{stroke}}", "stroke_width": 1.2 }
+      }
+    ]
+  },
+  "provenance": { "source": "cvf25_seg_05" }
+}

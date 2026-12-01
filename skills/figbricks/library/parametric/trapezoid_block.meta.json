@@ -1,0 +1,30 @@
+{
+  "id": "trapezoid_block",
+  "name": "Atomic Directional Trapezoid",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "backbone",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["trapezoid", "encoder", "decoder", "projection", "lora", "downsampling", "upsampling", "atom"],
+  "description": "Single directional trapezoid atom (right/left/up/down). Combine two opposing trapezoids + arrow to build LoRA / bottleneck adapters.",
+  "generator": "trapezoid_block",
+  "defaultSize": { "w": 100, "h": 82 },
+  "preserveAspect": false,
+  "ports": {
+    "left": [0.02, 0.5],
+    "right": [0.98, 0.5],
+    "top": [0.5, 0.02],
+    "bottom": [0.5, 0.98]
+  },
+  "paramsSchema": {
+    "direction": { "type": "string", "default": "right", "description": "'right', 'left', 'down', or 'up'." },
+    "taper": { "type": "number", "default": 0.22 },
+    "title": { "type": "string", "default": "Encoder" },
+    "subtitle": { "type": "string", "default": "" },
+    "accent_bar": { "type": "boolean", "default": true },
+    "italic": { "type": "boolean", "default": false },
+    "math": { "type": "boolean", "default": false },
+    "text_orientation": { "type": "string", "default": "horizontal", "description": "'horizontal', 'vertical' (+90 deg), or 'vertical_up' (-90 deg)." }
+  },
+  "themeTokens": ["primary", "primary_light", "text", "muted"]
+}

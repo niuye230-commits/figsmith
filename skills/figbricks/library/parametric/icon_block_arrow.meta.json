@@ -1,0 +1,23 @@
+{
+  "id": "icon_block_arrow",
+  "name": "4-Directional Block Transformation Arrow",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "operator",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["arrow", "transform", "transition", "mapping", "block arrow", "flow", "up", "down", "left", "right", "atom"],
+  "description": "Distortion-free 4-directional thick filled block arrow (direction: right, left, up, down).",
+  "generator": "icon_block_arrow",
+  "defaultSize": { "w": 36, "h": 24 },
+  "preserveAspect": false,
+  "ports": { "left": [0.06, 0.5], "right": [0.94, 0.5], "top": [0.5, 0.08], "bottom": [0.5, 0.92] },
+  "paramsSchema": {
+    "direction": { "type": "string", "default": "right", "description": "'right', 'left', 'up', or 'down'." },
+    "fill": { "type": "string", "default": "" },
+    "stroke": { "type": "string", "default": "" },
+    "shaft_ratio": { "type": "number", "default": 0.44 },
+    "head_ratio": { "type": "number", "default": 0.42 }
+  },
+  "themeTokens": ["primary", "stroke"],
+  "provenance": { "source": "cvf25_det_14, cvf25_bench_p04, cvf25_bench_p05" }
+}

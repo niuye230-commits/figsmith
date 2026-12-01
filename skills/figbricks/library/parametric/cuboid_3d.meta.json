@@ -1,0 +1,29 @@
+{
+  "id": "cuboid_3d",
+  "name": "Atomic 3D Isometric Cuboid / Slab",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "tensor",
+  "domains": ["cv", "ml"],
+  "tags": ["3d", "cuboid", "slab", "tensor", "feature map", "cube", "atom"],
+  "description": "Single isometric 3D cuboid/feature slab atom. Stack multiple cuboid_3d atoms (see tensor_stack_3d composite) to form multi-channel feature stacks.",
+  "generator": "cuboid_3d",
+  "defaultSize": { "w": 36, "h": 76 },
+  "preserveAspect": false,
+  "ports": {
+    "left": [0.06, 0.56],
+    "right": [0.94, 0.48],
+    "top": [0.5, 0.03],
+    "bottom": [0.35, 0.97]
+  },
+  "paramsSchema": {
+    "orientation": { "type": "string", "default": "vertical", "description": "'vertical' (slab), 'horizontal' (bar), or 'diagonal' (45-deg receding 3D feature bar)." },
+    "face_size": { "type": "number", "default": 13.0, "description": "Front square face size when orientation='diagonal'." },
+    "color": { "type": "string", "default": "" },
+    "stroke": { "type": "string", "default": "" },
+    "depth_x": { "type": "number", "default": 12.0 },
+    "depth_y": { "type": "number", "default": 10.0 },
+    "label": { "type": "string", "default": "" }
+  },
+  "themeTokens": ["primary_mid", "text"]
+}

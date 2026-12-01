@@ -1,0 +1,91 @@
+{
+  "id": "feature_pyramid",
+  "name": "Multi-Scale Feature Pyramid Recipe (4 Rects)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml"],
+  "tags": ["pyramid", "fpn", "multi-scale", "unet", "detection", "recipe", "composite"],
+  "description": "Reference composite stacking four atomic rect_block bricks of progressively wider widths (P5 -> P2).",
+  "defaultSize": { "w": 116, "h": 106 },
+  "ports": {
+    "left": [0.04, 0.5],
+    "right": [0.96, 0.5],
+    "top": [0.5, 0.03],
+    "bottom": [0.5, 0.97],
+    "level_1_right": [0.69, 0.12],
+    "level_2_right": [0.78, 0.37],
+    "level_3_right": [0.88, 0.62],
+    "level_4_right": [0.97, 0.87]
+  },
+  "paramsSchema": {
+    "l1": { "type": "string", "default": "P5" },
+    "l2": { "type": "string", "default": "P4" },
+    "l3": { "type": "string", "default": "P3" },
+    "l4": { "type": "string", "default": "P2" }
+  },
+  "recipe": {
+    "bricks": [
+      {
+        "id": "lvl_1",
+        "brick": "rect_block",
+        "x": 36,
+        "y": 2,
+        "w": 44,
+        "h": 22,
+        "params": {
+          "title": "{{l1|P5}}",
+          "radius": 4,
+          "font_size": 10.5,
+          "fill": "{{primary}}",
+          "stroke": "{{stroke}}"
+        }
+      },
+      {
+        "id": "lvl_2",
+        "brick": "rect_block",
+        "x": 25,
+        "y": 29,
+        "w": 66,
+        "h": 22,
+        "params": {
+          "title": "{{l2|P4}}",
+          "radius": 4,
+          "font_size": 10.5,
+          "fill": "{{primary_mid}}",
+          "stroke": "{{stroke}}"
+        }
+      },
+      {
+        "id": "lvl_3",
+        "brick": "rect_block",
+        "x": 14,
+        "y": 56,
+        "w": 88,
+        "h": 22,
+        "params": {
+          "title": "{{l3|P3}}",
+          "radius": 4,
+          "font_size": 10.5,
+          "fill": "{{primary_light}}",
+          "stroke": "{{stroke}}"
+        }
+      },
+      {
+        "id": "lvl_4",
+        "brick": "rect_block",
+        "x": 3,
+        "y": 83,
+        "w": 110,
+        "h": 22,
+        "params": {
+          "title": "{{l4|P2}}",
+          "radius": 4,
+          "font_size": 10.5,
+          "fill": "{{surface_alt}}",
+          "stroke": "{{stroke}}"
+        }
+      }
+    ]
+  }
+}

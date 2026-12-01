@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 52">
+  <path d="M 10 15 L 20 15 L 24 8 L 40 8 L 44 15 L 54 15 C 57.3 15 60 17.7 60 21 L 60 42 C 60 45.3 57.3 48 54 48 L 10 48 C 6.7 48 4 45.3 4 42 L 4 21 C 4 17.7 6.7 15 10 15 Z" fill="{{surface}}" stroke="{{stroke}}" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="32" cy="31" r="11" fill="{{primary_light}}" stroke="{{primary}}" stroke-width="2.4"/>
+  <circle cx="32" cy="31" r="5" fill="{{primary}}"/>
+  <circle cx="50" cy="22" r="2.6" fill="{{accent}}"/>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "id": "data_slot",
+  "name": "Real Image / Plot Slot Container",
+  "kind": "parametric",
+  "category": "data_slot",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["image", "rgb", "photo", "plot", "chart", "slot", "input", "output", "placeholder"],
+  "description": "Standardized container for embedding real RGB photographs, segmentation masks, or statistical plots (or showing a crisp vector placeholder).",
+  "generator": "data_slot",
+  "defaultSize": { "w": 100, "h": 92 },
+  "preserveAspect": false,
+  "ports": {
+    "left": [0.02, 0.5],
+    "right": [0.98, 0.5],
+    "top": [0.5, 0.02],
+    "bottom": [0.5, 0.98]
+  },
+  "paramsSchema": {
+    "label": { "type": "string", "default": "Input Image" },
+    "sublabel": { "type": "string", "default": "H x W x 3" },
+    "slot_type": { "type": "string", "default": "image", "description": "'image' or 'plot'." },
+    "imagePath": { "type": "string", "default": "", "description": "Optional real image file path to embed." },
+    "border": { "type": "boolean", "default": true, "description": "Set false for borderless transparent-background renders/point clouds." },
+    "clip_shape": { "type": "string", "default": "rect", "description": "'rect' or 'oval'." }
+  },
+  "themeTokens": ["surface", "border", "stroke", "primary", "accent", "text", "muted"]
+}

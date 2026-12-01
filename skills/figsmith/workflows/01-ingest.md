@@ -34,6 +34,13 @@ and asks to archive, index, or extract style genes from them ("入库", "收录�
      `real-rgb-crop`, `attention-matrix`, `dashed-loss-zone`, `frozen-badge`,
      `zoom-callout`).
 
+2.5. **FigBricks Coverage Check & Auto-Grow User Brick Library** *(when `figbricks` is installed)*:
+   - Query the merged brick library (`search_bricks.py`) against the Core Visual Primitives found in this figure and record matching IDs under `recommended_bricks` in the spec card.
+   - If the reference figure contains a **reusable, domain-general visual primitive** that CANNOT be built from existing `figbricks` atoms/composites:
+     - Follow `figbricks/workflows/01-decompose-harvest.md` (**2-Tier Atomic Rule**: extract minimal indivisible atoms first; save recurring multi-atom structures as `.composite.json` recipes).
+     - Write the newly harvested brick cleanly into **`~/.cache/figsmith/user_bricks/`** (`static/`, `parametric/`, `parametric/custom/`, or `composites/`) — NEVER mutate `SKILL_ROOT` — and validate + index it via `figbricks/scripts/register_brick.py`.
+   - Do **not** harvest one-off non-reusable artwork or real RGB photographs (those belong in `data_slot` or `raw_svg` escape hatches).
+
 3. **Assign ID & Update User Registry**:
    - Use sequential IDs `usr_001`, `usr_002`, ... in
      `~/.cache/figsmith/registries/user_custom.json` (with `source_id: "user_custom"`

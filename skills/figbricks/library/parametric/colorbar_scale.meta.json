@@ -1,0 +1,21 @@
+{
+  "id": "colorbar_scale",
+  "name": "Atomic Heatmap Colorbar Scale",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "badge",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["colorbar", "legend", "heatmap", "gradient", "scale", "probability", "depth", "atom"],
+  "description": "Clean vertical or horizontal gradient colorbar legend with min/max tick labels (e.g. 0.0 to 1.0).",
+  "generator": "colorbar_scale",
+  "defaultSize": { "w": 42, "h": 92 },
+  "preserveAspect": false,
+  "ports": { "left": [0.05, 0.5], "right": [0.95, 0.5], "top": [0.5, 0.05], "bottom": [0.5, 0.95] },
+  "paramsSchema": {
+    "orientation": { "type": "string", "default": "vertical", "description": "'vertical' or 'horizontal'." },
+    "min_label": { "type": "string", "default": "0.0" },
+    "max_label": { "type": "string", "default": "1.0" }
+  },
+  "themeTokens": ["accent", "stroke", "text"],
+  "provenance": { "source": "cvf25_seg_15, cvf25_det_10, cvf25_seg_14" }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "icon_attention",
+  "name": "Cross/Self-Attention Graph",
+  "kind": "static",
+  "category": "attention",
+  "domains": ["cv", "ml"],
+  "tags": ["attention", "self-attention", "cross-attention", "bipartite", "transformer", "qkv"],
+  "description": "Compact bipartite weighted interaction glyph representing self- or cross-attention.",
+  "svgPath": "static/icon_attention.svg",
+  "viewBox": [0, 0, 60, 60],
+  "defaultSize": { "w": 52, "h": 52 },
+  "preserveAspect": true,
+  "ports": {
+    "left": [0.05, 0.5],
+    "right": [0.95, 0.5],
+    "top": [0.5, 0.05],
+    "bottom": [0.5, 0.95]
+  },
+  "themeTokens": ["primary_light", "primary", "accent"]
+}

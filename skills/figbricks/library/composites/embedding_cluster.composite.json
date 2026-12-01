@@ -1,0 +1,31 @@
+{
+  "id": "embedding_cluster",
+  "name": "Prototype Embedding Cluster Recipe (Star + Dots)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml"],
+  "tags": ["cluster", "embedding", "prototype", "contrastive", "pull", "centroid", "subgraph", "recipe", "composite"],
+  "description": "Reference composite placing an atomic icon_star prototype surrounded by four icon_dot sample embeddings with inward pull arrows.",
+  "defaultSize": { "w": 116, "h": 104 },
+  "ports": { "left": [0.04, 0.5], "right": [0.96, 0.5], "top": [0.5, 0.04], "bottom": [0.5, 0.96] },
+  "recipe": {
+    "groups": [
+      { "id": "halo", "x": 4, "y": 4, "w": 108, "h": 96, "r": 46, "fill": "{{primary_light}}", "stroke": "{{primary}}", "dashed": true }
+    ],
+    "bricks": [
+      { "id": "centroid", "brick": "icon_star", "x": 46, "y": 40, "w": 24, "h": 24 },
+      { "id": "d_tl", "brick": "icon_dot", "x": 16, "y": 14, "w": 16, "h": 16 },
+      { "id": "d_tr", "brick": "icon_dot", "x": 84, "y": 14, "w": 16, "h": 16 },
+      { "id": "d_bl", "brick": "icon_dot", "x": 16, "y": 74, "w": 16, "h": 16 },
+      { "id": "d_br", "brick": "icon_dot", "x": 84, "y": 74, "w": 16, "h": 16 }
+    ],
+    "connectors": [
+      { "id": "p1", "from": "d_tl.right", "to": "centroid.top", "route": "straight", "style": "dashed", "strokeWidth": 1.2, "color": "{{primary}}" },
+      { "id": "p2", "from": "d_tr.left", "to": "centroid.top", "route": "straight", "style": "dashed", "strokeWidth": 1.2, "color": "{{primary}}" },
+      { "id": "p3", "from": "d_bl.right", "to": "centroid.bottom", "route": "straight", "style": "dashed", "strokeWidth": 1.2, "color": "{{primary}}" },
+      { "id": "p4", "from": "d_br.left", "to": "centroid.bottom", "route": "straight", "style": "dashed", "strokeWidth": 1.2, "color": "{{primary}}" }
+    ]
+  },
+  "provenance": { "source": "cvf25_det_08, cvf25_seg_12" }
+}

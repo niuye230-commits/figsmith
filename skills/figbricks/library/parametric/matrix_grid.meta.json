@@ -1,0 +1,30 @@
+{
+  "id": "matrix_grid",
+  "name": "Atomic 2D Matrix / Patch Grid",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "sequence",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["matrix", "grid", "patch", "heatmap", "cost matrix", "transport matrix", "attention", "vit", "atom"],
+  "description": "Unified 2D cell grid atom: set gap>0 for ViT patch grids or gap=0 with row_labels/col_labels/values for Cost, Transport, Attention, or Similarity matrices.",
+  "generator": "matrix_grid",
+  "defaultSize": { "w": 92, "h": 106 },
+  "preserveAspect": false,
+  "ports": {
+    "left": [0.06, 0.5],
+    "right": [0.94, 0.5],
+    "top": [0.5, 0.06],
+    "bottom": [0.5, 0.94]
+  },
+  "paramsSchema": {
+    "rows": { "type": "integer", "default": 4 },
+    "cols": { "type": "integer", "default": 4 },
+    "gap": { "type": "number", "default": 2.5 },
+    "row_labels": { "type": "array", "default": [] },
+    "col_labels": { "type": "array", "default": [] },
+    "values": { "type": "array", "default": [] },
+    "highlight_cells": { "type": "array", "default": [[1, 1], [1, 2], [2, 2]] },
+    "title": { "type": "string", "default": "" }
+  },
+  "themeTokens": ["primary", "primary_light", "accent", "stroke", "text", "white"]
+}

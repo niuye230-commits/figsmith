@@ -1,0 +1,26 @@
+{
+  "id": "loss_badge",
+  "name": "Supervision / Loss Objective Badge",
+  "kind": "parametric",
+  "category": "badge",
+  "domains": ["cv", "ml"],
+  "tags": ["loss", "objective", "supervision", "gradient", "regularization", "pill", "hexagon"],
+  "description": "Rounded pill or hexagonal supervision loss node with italic math subscript support (e.g. L_align).",
+  "generator": "loss_badge",
+  "defaultSize": { "w": 96, "h": 40 },
+  "preserveAspect": false,
+  "ports": {
+    "left": [0.02, 0.5],
+    "right": [0.98, 0.5],
+    "top": [0.5, 0.05],
+    "bottom": [0.5, 0.95]
+  },
+  "paramsSchema": {
+    "symbol": { "type": "string", "default": "L_total" },
+    "subtitle": { "type": "string", "default": "" },
+    "shape": { "type": "string", "default": "pill", "description": "'pill' or 'hexagon'." },
+    "orientation": { "type": "string", "default": "horizontal", "description": "'horizontal', 'vertical' (+90 deg), or 'vertical_up' (-90 deg)." },
+    "dashed": { "type": "boolean", "default": false }
+  },
+  "themeTokens": ["accent", "accent_light", "muted"]
+}

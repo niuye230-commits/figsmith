@@ -1,0 +1,44 @@
+{
+  "id": "prompt_response_pair",
+  "name": "LLM / VLM Prompt-Response Card Pair Recipe",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml", "nlp"],
+  "tags": ["llm", "vlm", "prompt", "response", "dialog", "user", "robot", "recipe", "composite"],
+  "description": "Reference composite combining icon_user, icon_robot, and two rect_block message bubbles inside a dashed prompt panel.",
+  "defaultSize": { "w": 190, "h": 104 },
+  "ports": { "left": [0.02, 0.5], "right": [0.98, 0.5], "top": [0.5, 0.02], "bottom": [0.5, 0.98] },
+  "paramsSchema": {
+    "prompt_text": { "type": "string", "default": "Prompt: {Classes}" },
+    "response_text": { "type": "string", "default": "Response: {Attrs}" }
+  },
+  "recipe": {
+    "groups": [
+      { "id": "outer", "x": 2, "y": 2, "w": 186, "h": 100, "r": 10, "fill": "{{surface}}", "stroke": "{{stroke}}", "dashed": true }
+    ],
+    "bricks": [
+      { "id": "u_icon", "brick": "icon_user", "x": 10, "y": 13, "w": 30, "h": 30 },
+      {
+        "id": "u_box",
+        "brick": "rect_block",
+        "x": 46,
+        "y": 11,
+        "w": 134,
+        "h": 34,
+        "params": { "title": "{{prompt_text|Prompt: {Classes}}}", "radius": 6, "font_size": 10.5, "bold": false, "fill": "{{white}}", "stroke": "{{border}}" }
+      },
+      { "id": "r_icon", "brick": "icon_robot", "x": 10, "y": 59, "w": 30, "h": 30 },
+      {
+        "id": "r_box",
+        "brick": "rect_block",
+        "x": 46,
+        "y": 57,
+        "w": 134,
+        "h": 34,
+        "params": { "title": "{{response_text|Response: {Attrs}}}", "radius": 6, "font_size": 10.5, "bold": false, "fill": "{{primary_light}}", "stroke": "{{primary}}" }
+      }
+    ]
+  },
+  "provenance": { "source": "cvf25_det_15" }
+}

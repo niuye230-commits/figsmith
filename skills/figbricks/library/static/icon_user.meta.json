@@ -1,0 +1,22 @@
+{
+  "id": "icon_user",
+  "name": "User / Human Prompt Avatar",
+  "kind": "static",
+  "tier": "atom",
+  "category": "icon",
+  "domains": ["cv", "ml", "nlp", "general"],
+  "tags": ["user", "human", "prompt", "query", "avatar", "llm", "vlm", "atom"],
+  "description": "Clean user avatar icon for human prompts, annotations, or interactive queries.",
+  "svgPath": "static/icon_user.svg",
+  "viewBox": [0, 0, 44, 44],
+  "defaultSize": { "w": 36, "h": 36 },
+  "preserveAspect": true,
+  "ports": {
+    "left": [0.15, 0.5],
+    "right": [0.85, 0.5],
+    "top": [0.5, 0.12],
+    "bottom": [0.5, 0.88]
+  },
+  "themeTokens": ["surface", "stroke", "primary_light"],
+  "provenance": { "source": "cvf25_det_15" }
+}

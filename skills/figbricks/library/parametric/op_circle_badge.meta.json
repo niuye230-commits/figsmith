@@ -1,0 +1,21 @@
+{
+  "id": "op_circle_badge",
+  "name": "Generic Circular Symbol / Operator Badge",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "operator",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["circle", "operator", "concat", "mean", "softmax", "sigmoid", "loss", "symbol", "badge", "atom"],
+  "description": "Reusable circular operator or loss badge accepting any symbol with math subscript support (e.g. C, M, S, σ, L_u, L_s).",
+  "generator": "op_circle_badge",
+  "defaultSize": { "w": 32, "h": 32 },
+  "preserveAspect": true,
+  "ports": { "left": [0.06, 0.5], "right": [0.94, 0.5], "top": [0.5, 0.06], "bottom": [0.5, 0.94] },
+  "paramsSchema": {
+    "symbol": { "type": "string", "default": "C" },
+    "italic": { "type": "boolean", "default": false },
+    "math": { "type": "boolean", "default": true }
+  },
+  "themeTokens": ["surface", "stroke", "text"],
+  "provenance": { "source": "cvf25_det_05, cvf25_det_07, cvf25_seg_05, cvf25_seg_09" }
+}

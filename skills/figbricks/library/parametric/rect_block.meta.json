@@ -1,0 +1,36 @@
+{
+  "id": "rect_block",
+  "name": "Atomic Rectangle / Pill / Vertical Strip",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "backbone",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["rect", "box", "block", "layer", "conv", "bn", "mlp", "transformer", "pill", "vertical", "bar", "atom"],
+  "description": "Single indivisible rectangle/pill/header box supporting horizontal or 90-deg vertical rotated text, math subscripts, and corner badges.",
+  "generator": "rect_block",
+  "defaultSize": { "w": 124, "h": 56 },
+  "preserveAspect": false,
+  "ports": {
+    "left": [0.02, 0.5],
+    "right": [0.98, 0.5],
+    "top": [0.5, 0.03],
+    "bottom": [0.5, 0.97],
+    "top_left": [0.25, 0.03],
+    "top_right": [0.75, 0.03],
+    "bottom_left": [0.25, 0.97],
+    "bottom_right": [0.75, 0.97]
+  },
+  "paramsSchema": {
+    "title": { "type": "string", "default": "Block" },
+    "subtitle": { "type": "string", "default": "" },
+    "badge": { "type": "string", "default": "" },
+    "variant": { "type": "string", "default": "card", "description": "'card', 'header', or 'pill'." },
+    "orientation": { "type": "string", "default": "horizontal", "description": "'horizontal', 'vertical' (+90 deg top-to-bottom), or 'vertical_up' (-90 deg bottom-to-top). Supports \\n multi-line titles." },
+    "radius": { "type": "number", "default": 8.0 },
+    "font_size": { "type": "number", "default": 13.0 },
+    "italic": { "type": "boolean", "default": false },
+    "math": { "type": "boolean", "default": false },
+    "subtitle_bold": { "type": "boolean", "default": false }
+  },
+  "themeTokens": ["primary", "primary_light", "accent", "text", "muted", "white"]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "lora_bottleneck",
+  "name": "LoRA / Bottleneck Adapter Recipe (2 Trapezoids + Arrow)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml", "nlp"],
+  "tags": ["lora", "adapter", "bottleneck", "low-rank", "trapezoid", "recipe", "composite"],
+  "description": "Reference composite wiring two atomic trapezoid_block instances (down-projection A -> up-projection B) with an arrow inside a dashed frame.",
+  "defaultSize": { "w": 116, "h": 78 },
+  "ports": {
+    "left": [0.09, 0.56],
+    "right": [0.91, 0.56],
+    "top": [0.5, 0.04],
+    "bottom": [0.5, 0.96]
+  },
+  "paramsSchema": {
+    "left_label": { "type": "string", "default": "A" },
+    "right_label": { "type": "string", "default": "B" },
+    "title": { "type": "string", "default": "LoRA" },
+    "title_position": { "type": "string", "default": "top-center", "description": "'top-center' or 'bottom-center'." },
+    "fill": { "type": "string", "default": "{{accent_light}}" },
+    "stroke": { "type": "string", "default": "{{accent}}" }
+  },
+  "recipe": {
+    "groups": [
+      {
+        "id": "frame",
+        "label": "{{title|LoRA}}",
+        "labelPosition": "{{title_position|top-center}}",
+        "x": 2,
+        "y": 2,
+        "w": 112,
+        "h": 74,
+        "r": 4,
+        "fill": "none",
+        "stroke": "{{stroke|#1E293B}}",
+        "dashed": true
+      }
+    ],
+    "bricks": [
+      {
+        "id": "down_proj",
+        "brick": "trapezoid_block",
+        "x": 10,
+        "y": 20,
+        "w": 40,
+        "h": 46,
+        "params": {
+          "direction": "right",
+          "taper": 0.28,
+          "title": "{{left_label|A}}",
+          "accent_bar": false,
+          "gradient": false,
+          "italic": true,
+          "math": true,
+          "font_size": 11.5,
+          "fill": "{{fill}}",
+          "stroke": "{{stroke}}"
+        }
+      },
+      {
+        "id": "up_proj",
+        "brick": "trapezoid_block",
+        "x": 66,
+        "y": 20,
+        "w": 40,
+        "h": 46,
+        "params": {
+          "direction": "left",
+          "taper": 0.28,
+          "title": "{{right_label|B}}",
+          "accent_bar": false,
+          "gradient": false,
+          "italic": true,
+          "math": true,
+          "font_size": 11.5,
+          "fill": "{{fill}}",
+          "stroke": "{{stroke}}"
+        }
+      }
+    ],
+    "connectors": [
+      {
+        "id": "a_to_b",
+        "from": "down_proj.right",
+        "to": "up_proj.left",
+        "route": "straight",
+        "strokeWidth": 1.5,
+        "color": "{{stroke}}"
+      }
+    ]
+  }
+}

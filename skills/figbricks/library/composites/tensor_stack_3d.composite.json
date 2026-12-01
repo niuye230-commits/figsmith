@@ -1,0 +1,57 @@
+{
+  "id": "tensor_stack_3d",
+  "name": "3D Isometric Tensor Stack Recipe (4 Cuboids)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml"],
+  "tags": ["tensor", "3d", "feature map", "stack", "cnn", "cuboid", "recipe", "composite"],
+  "description": "Reference composite layering four atomic cuboid_3d slabs into a multi-channel 3D feature tensor stack.",
+  "defaultSize": { "w": 88, "h": 76 },
+  "ports": {
+    "left": [0.03, 0.56],
+    "right": [0.96, 0.48],
+    "top": [0.5, 0.04],
+    "bottom": [0.5, 0.96]
+  },
+  "recipe": {
+    "bricks": [
+      {
+        "id": "slab_1",
+        "brick": "cuboid_3d",
+        "x": 0,
+        "y": 0,
+        "w": 30,
+        "h": 76,
+        "params": { "color": "{{primary_light}}", "depth_x": 14, "depth_y": 11 }
+      },
+      {
+        "id": "slab_2",
+        "brick": "cuboid_3d",
+        "x": 19,
+        "y": 0,
+        "w": 30,
+        "h": 76,
+        "params": { "color": "{{primary_mid}}", "depth_x": 14, "depth_y": 11 }
+      },
+      {
+        "id": "slab_3",
+        "brick": "cuboid_3d",
+        "x": 38,
+        "y": 0,
+        "w": 30,
+        "h": 76,
+        "params": { "color": "{{primary_mid}}", "depth_x": 14, "depth_y": 11 }
+      },
+      {
+        "id": "slab_4",
+        "brick": "cuboid_3d",
+        "x": 57,
+        "y": 0,
+        "w": 30,
+        "h": 76,
+        "params": { "color": "{{primary}}", "depth_x": 14, "depth_y": 11 }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1617 @@
+{
+  "version": 1,
+  "bricks": [
+    {
+      "id": "bev_plane",
+      "name": "Atomic Isometric BEV / Perspective Feature Plane",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "tensor",
+      "domains": [
+        "cv",
+        "ml",
+        "robotics"
+      ],
+      "tags": [
+        "bev",
+        "plane",
+        "sheet",
+        "slanted",
+        "3d",
+        "rhombus",
+        "feature map",
+        "slab",
+        "atom"
+      ],
+      "description": "Single isometric horizontal BEV or perspective feature plane (flat sheet with thickness=0 or thin 3D extruded slab). Stack via bev_plane_stack composite.",
+      "defaultSize": {
+        "w": 116,
+        "h": 42
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/bev_plane.meta.json"
+    },
+    {
+      "id": "bev_plane_stack",
+      "name": "Stacked BEV / Multi-Scale Feature Planes Recipe (3 Planes)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml",
+        "robotics"
+      ],
+      "tags": [
+        "bev",
+        "planes",
+        "stack",
+        "multi-scale",
+        "3d",
+        "radar",
+        "camera",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite stacking three atomic bev_plane sheets vertically with progressive depth shading.",
+      "defaultSize": {
+        "w": 116,
+        "h": 68
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/bev_plane_stack.composite.json",
+      "usesAtoms": [
+        "bev_plane"
+      ]
+    },
+    {
+      "id": "colorbar_scale",
+      "name": "Atomic Heatmap Colorbar Scale",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "badge",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "colorbar",
+        "legend",
+        "heatmap",
+        "gradient",
+        "scale",
+        "probability",
+        "depth",
+        "atom"
+      ],
+      "description": "Clean vertical or horizontal gradient colorbar legend with min/max tick labels (e.g. 0.0 to 1.0).",
+      "defaultSize": {
+        "w": 42,
+        "h": 92
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/colorbar_scale.meta.json"
+    },
+    {
+      "id": "conv_bn_pair",
+      "name": "Conv + Batch Norm Vertical Pair Recipe",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "conv",
+        "batch norm",
+        "bn",
+        "vertical",
+        "layer",
+        "resnet",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite placing two vertical atomic rect_block strips side-by-side (e.g. Conv | Batch Norm).",
+      "defaultSize": {
+        "w": 56,
+        "h": 170
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/conv_bn_pair.composite.json",
+      "usesAtoms": [
+        "rect_block"
+      ]
+    },
+    {
+      "id": "cuboid_3d",
+      "name": "Atomic 3D Isometric Cuboid / Slab",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "tensor",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "3d",
+        "cuboid",
+        "slab",
+        "tensor",
+        "feature map",
+        "cube",
+        "atom"
+      ],
+      "description": "Single isometric 3D cuboid/feature slab atom. Stack multiple cuboid_3d atoms (see tensor_stack_3d composite) to form multi-channel feature stacks.",
+      "defaultSize": {
+        "w": 36,
+        "h": 76
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/cuboid_3d.meta.json"
+    },
+    {
+      "id": "curly_brace",
+      "name": "Atomic Curly Brace Bracket",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "operator",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "brace",
+        "bracket",
+        "curly",
+        "group",
+        "split",
+        "decomposition",
+        "annotation",
+        "atom"
+      ],
+      "description": "Clean directional curly brace pointing down, up, left, or right for grouping terms or feature splits.",
+      "defaultSize": {
+        "w": 120,
+        "h": 22
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/curly_brace.meta.json"
+    },
+    {
+      "id": "data_slot",
+      "name": "Real Image / Plot Slot Container",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "data_slot",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "image",
+        "rgb",
+        "photo",
+        "plot",
+        "chart",
+        "slot",
+        "input",
+        "output",
+        "placeholder"
+      ],
+      "description": "Standardized container for embedding real RGB photographs, segmentation masks, or statistical plots (or showing a crisp vector placeholder).",
+      "defaultSize": {
+        "w": 100,
+        "h": 92
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/data_slot.meta.json"
+    },
+    {
+      "id": "diagonal_bar_stack",
+      "name": "Diagonal 3D Feature Bar Array Recipe (3 Bars)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "diagonal",
+        "3d",
+        "feature",
+        "bar",
+        "token",
+        "correlation",
+        "cuboid",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite placing three parallel 45-degree receding diagonal cuboid_3d feature bars side-by-side (e.g. DINO/SAM spatial feature tokens).",
+      "defaultSize": {
+        "w": 116,
+        "h": 62
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/diagonal_bar_stack.composite.json",
+      "usesAtoms": [
+        "cuboid_3d"
+      ]
+    },
+    {
+      "id": "distribution_curve",
+      "name": "Atomic Probability / Density Distribution Curve",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "data_slot",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "distribution",
+        "gaussian",
+        "bell curve",
+        "density",
+        "uncertainty",
+        "jsd",
+        "probability",
+        "histogram",
+        "atom"
+      ],
+      "description": "Inline unimodal, bimodal, or dual-overlap probability density curve for uncertainty, JSD, or calibration figures.",
+      "defaultSize": {
+        "w": 96,
+        "h": 54
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/distribution_curve.meta.json"
+    },
+    {
+      "id": "embedding_cluster",
+      "name": "Prototype Embedding Cluster Recipe (Star + Dots)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "cluster",
+        "embedding",
+        "prototype",
+        "contrastive",
+        "pull",
+        "centroid",
+        "subgraph",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite placing an atomic icon_star prototype surrounded by four icon_dot sample embeddings with inward pull arrows.",
+      "defaultSize": {
+        "w": 116,
+        "h": 104
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/embedding_cluster.composite.json",
+      "usesAtoms": [
+        "icon_dot",
+        "icon_star"
+      ]
+    },
+    {
+      "id": "encoder_decoder_3d",
+      "name": "3D Encoder-Decoder Pyramid Stack Recipe (6 Cuboids)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "encoder",
+        "decoder",
+        "3d",
+        "unet",
+        "backbone",
+        "cuboid",
+        "hourglass",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite wiring six atomic cuboid_3d slabs into a 3D downsampling-upsampling Encoder-Decoder backbone.",
+      "defaultSize": {
+        "w": 176,
+        "h": 88
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/encoder_decoder_3d.composite.json",
+      "usesAtoms": [
+        "cuboid_3d"
+      ]
+    },
+    {
+      "id": "feature_matrix_rows",
+      "name": "Stacked Feature Matrix Rows Recipe (5 Rects)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "matrix",
+        "feature",
+        "prototype",
+        "class center",
+        "instance",
+        "rows",
+        "bank",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite stacking thin horizontal atomic rect_block rows with a centered matrix dimension label (e.g. M x d, C x d).",
+      "defaultSize": {
+        "w": 114,
+        "h": 62
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/feature_matrix_rows.composite.json",
+      "usesAtoms": [
+        "rect_block"
+      ]
+    },
+    {
+      "id": "feature_pyramid",
+      "name": "Multi-Scale Feature Pyramid Recipe (4 Rects)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "pyramid",
+        "fpn",
+        "multi-scale",
+        "unet",
+        "detection",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite stacking four atomic rect_block bricks of progressively wider widths (P5 -> P2).",
+      "defaultSize": {
+        "w": 116,
+        "h": 106
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "level_1_right",
+        "level_2_right",
+        "level_3_right",
+        "level_4_right",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/feature_pyramid.composite.json",
+      "usesAtoms": [
+        "rect_block"
+      ]
+    },
+    {
+      "id": "hourglass_bowtie",
+      "name": "Hourglass / Diffusion U-Net Bowtie Recipe (2 Trapezoids)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "hourglass",
+        "bowtie",
+        "diffusion",
+        "sd",
+        "unet",
+        "autoencoder",
+        "trapezoid",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite joining two opposing vertical atomic trapezoid_block bricks into a classic hourglass / Stable Diffusion U-Net icon.",
+      "defaultSize": {
+        "w": 76,
+        "h": 80
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/hourglass_bowtie.composite.json",
+      "usesAtoms": [
+        "rect_block",
+        "trapezoid_block"
+      ]
+    },
+    {
+      "id": "icon_attention",
+      "name": "Cross/Self-Attention Graph",
+      "kind": "static",
+      "tier": "atom",
+      "category": "attention",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "attention",
+        "self-attention",
+        "cross-attention",
+        "bipartite",
+        "transformer",
+        "qkv"
+      ],
+      "description": "Compact bipartite weighted interaction glyph representing self- or cross-attention.",
+      "defaultSize": {
+        "w": 52,
+        "h": 52
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_attention.meta.json"
+    },
+    {
+      "id": "icon_block_arrow",
+      "name": "4-Directional Block Transformation Arrow",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "operator",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "arrow",
+        "transform",
+        "transition",
+        "mapping",
+        "block arrow",
+        "flow",
+        "up",
+        "down",
+        "left",
+        "right",
+        "atom"
+      ],
+      "description": "Distortion-free 4-directional thick filled block arrow (direction: right, left, up, down).",
+      "defaultSize": {
+        "w": 36,
+        "h": 24
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/icon_block_arrow.meta.json"
+    },
+    {
+      "id": "icon_camera",
+      "name": "RGB Camera / Sensor",
+      "kind": "static",
+      "tier": "atom",
+      "category": "science_device",
+      "domains": [
+        "cv",
+        "robotics",
+        "general"
+      ],
+      "tags": [
+        "camera",
+        "rgb",
+        "sensor",
+        "vision",
+        "input",
+        "device",
+        "hardware"
+      ],
+      "description": "Clean vector RGB camera / optical imaging sensor icon.",
+      "defaultSize": {
+        "w": 52,
+        "h": 42
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_camera.meta.json"
+    },
+    {
+      "id": "icon_cycle",
+      "name": "Iterative Denoise / Cycle Loop Icon",
+      "kind": "static",
+      "tier": "atom",
+      "category": "operator",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "cycle",
+        "loop",
+        "denoise",
+        "diffusion",
+        "iterate",
+        "refresh",
+        "ema",
+        "update",
+        "feedback",
+        "atom"
+      ],
+      "description": "Double-arc circular iteration icon representing diffusion denoising steps (×T), iterative refinement, or feedback loops.",
+      "defaultSize": {
+        "w": 30,
+        "h": 30
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_cycle.meta.json"
+    },
+    {
+      "id": "icon_database",
+      "name": "Memory Bank / Dataset Cylinder",
+      "kind": "static",
+      "tier": "atom",
+      "category": "icon",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "database",
+        "memory",
+        "bank",
+        "queue",
+        "dataset",
+        "corpus",
+        "knowledge",
+        "rag"
+      ],
+      "description": "Layered cylinder icon representing a dataset, memory bank, feature queue, or retrieval index.",
+      "defaultSize": {
+        "w": 48,
+        "h": 54
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_database.meta.json"
+    },
+    {
+      "id": "icon_dot",
+      "name": "Query / Embedding Circle Token",
+      "kind": "static",
+      "tier": "atom",
+      "category": "icon",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "dot",
+        "circle",
+        "query",
+        "embedding",
+        "node",
+        "point",
+        "token",
+        "cluster",
+        "atom"
+      ],
+      "description": "Compact circular node representing an object query, matched embedding, or graph vertex.",
+      "defaultSize": {
+        "w": 18,
+        "h": 18
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_dot.meta.json"
+    },
+    {
+      "id": "icon_fire",
+      "name": "Trainable Weights Badge",
+      "kind": "static",
+      "tier": "atom",
+      "category": "badge",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "trainable",
+        "unfrozen",
+        "finetune",
+        "fire",
+        "flame",
+        "lora",
+        "badge"
+      ],
+      "description": "Flame status badge indicating trainable / fine-tuned parameters.",
+      "defaultSize": {
+        "w": 26,
+        "h": 26
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_fire.meta.json"
+    },
+    {
+      "id": "icon_lock",
+      "name": "Locked / Frozen Model Padlock",
+      "kind": "static",
+      "tier": "atom",
+      "category": "badge",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "lock",
+        "frozen",
+        "fixed",
+        "pretrained",
+        "stop-gradient",
+        "badge",
+        "atom"
+      ],
+      "description": "Closed padlock status icon indicating frozen or fixed pretrained weights.",
+      "defaultSize": {
+        "w": 26,
+        "h": 26
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_lock.meta.json"
+    },
+    {
+      "id": "icon_robot",
+      "name": "LLM / AI Agent Robot Icon",
+      "kind": "static",
+      "tier": "atom",
+      "category": "icon",
+      "domains": [
+        "cv",
+        "ml",
+        "nlp",
+        "general"
+      ],
+      "tags": [
+        "robot",
+        "llm",
+        "agent",
+        "vlm",
+        "ai",
+        "response",
+        "assistant",
+        "atom"
+      ],
+      "description": "Clean robot icon representing an LLM, MLLM, or autonomous agent response.",
+      "defaultSize": {
+        "w": 36,
+        "h": 36
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_robot.meta.json"
+    },
+    {
+      "id": "icon_snowflake",
+      "name": "Frozen Weights Badge",
+      "kind": "static",
+      "tier": "atom",
+      "category": "badge",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "frozen",
+        "freeze",
+        "snowflake",
+        "fixed",
+        "pretrained",
+        "weights",
+        "badge"
+      ],
+      "description": "Snowflake status badge indicating frozen / stop-gradient pretrained weights.",
+      "defaultSize": {
+        "w": 26,
+        "h": 26
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_snowflake.meta.json"
+    },
+    {
+      "id": "icon_star",
+      "name": "Prototype / Centroid / Query Star",
+      "kind": "static",
+      "tier": "atom",
+      "category": "icon",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "star",
+        "centroid",
+        "prototype",
+        "query",
+        "sampling",
+        "keypoint",
+        "marker",
+        "atom"
+      ],
+      "description": "Five-point star marker representing a class centroid, prototype, object query, or sampling location.",
+      "defaultSize": {
+        "w": 24,
+        "h": 24
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_star.meta.json"
+    },
+    {
+      "id": "icon_unlock",
+      "name": "Unlocked / Trainable Model Padlock",
+      "kind": "static",
+      "tier": "atom",
+      "category": "badge",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "unlock",
+        "trainable",
+        "finetune",
+        "open",
+        "weights",
+        "badge",
+        "atom"
+      ],
+      "description": "Open padlock status icon indicating trainable or fine-tuned parameters.",
+      "defaultSize": {
+        "w": 26,
+        "h": 26
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_unlock.meta.json"
+    },
+    {
+      "id": "icon_user",
+      "name": "User / Human Prompt Avatar",
+      "kind": "static",
+      "tier": "atom",
+      "category": "icon",
+      "domains": [
+        "cv",
+        "ml",
+        "nlp",
+        "general"
+      ],
+      "tags": [
+        "user",
+        "human",
+        "prompt",
+        "query",
+        "avatar",
+        "llm",
+        "vlm",
+        "atom"
+      ],
+      "description": "Clean user avatar icon for human prompts, annotations, or interactive queries.",
+      "defaultSize": {
+        "w": 36,
+        "h": 36
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/icon_user.meta.json"
+    },
+    {
+      "id": "lora_bottleneck",
+      "name": "LoRA / Bottleneck Adapter Recipe (2 Trapezoids + Arrow)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml",
+        "nlp"
+      ],
+      "tags": [
+        "lora",
+        "adapter",
+        "bottleneck",
+        "low-rank",
+        "trapezoid",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite wiring two atomic trapezoid_block instances (down-projection A -> up-projection B) with an arrow inside a dashed frame.",
+      "defaultSize": {
+        "w": 116,
+        "h": 78
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/lora_bottleneck.composite.json",
+      "usesAtoms": [
+        "trapezoid_block"
+      ]
+    },
+    {
+      "id": "loss_badge",
+      "name": "Supervision / Loss Objective Badge",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "badge",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "loss",
+        "objective",
+        "supervision",
+        "gradient",
+        "regularization",
+        "pill",
+        "hexagon"
+      ],
+      "description": "Rounded pill or hexagonal supervision loss node with italic math subscript support (e.g. L_align).",
+      "defaultSize": {
+        "w": 96,
+        "h": 40
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/loss_badge.meta.json"
+    },
+    {
+      "id": "matrix_grid",
+      "name": "Atomic 2D Matrix / Patch Grid",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "sequence",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "matrix",
+        "grid",
+        "patch",
+        "heatmap",
+        "cost matrix",
+        "transport matrix",
+        "attention",
+        "vit",
+        "atom"
+      ],
+      "description": "Unified 2D cell grid atom: set gap>0 for ViT patch grids or gap=0 with row_labels/col_labels/values for Cost, Transport, Attention, or Similarity matrices.",
+      "defaultSize": {
+        "w": 92,
+        "h": 106
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/matrix_grid.meta.json"
+    },
+    {
+      "id": "op_add",
+      "name": "Element-wise Add (⊕)",
+      "kind": "static",
+      "tier": "atom",
+      "category": "operator",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "add",
+        "sum",
+        "residual",
+        "skip",
+        "plus",
+        "operator"
+      ],
+      "description": "Circular element-wise addition / residual sum operator badge.",
+      "defaultSize": {
+        "w": 32,
+        "h": 32
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/op_add.meta.json"
+    },
+    {
+      "id": "op_circle_badge",
+      "name": "Generic Circular Symbol / Operator Badge",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "operator",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "circle",
+        "operator",
+        "concat",
+        "mean",
+        "softmax",
+        "sigmoid",
+        "loss",
+        "symbol",
+        "badge",
+        "atom"
+      ],
+      "description": "Reusable circular operator or loss badge accepting any symbol with math subscript support (e.g. C, M, S, σ, L_u, L_s).",
+      "defaultSize": {
+        "w": 32,
+        "h": 32
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/op_circle_badge.meta.json"
+    },
+    {
+      "id": "op_concat",
+      "name": "Channel Concatenation",
+      "kind": "static",
+      "tier": "atom",
+      "category": "operator",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "concat",
+        "concatenate",
+        "fuse",
+        "fusion",
+        "merge",
+        "operator"
+      ],
+      "description": "Circular feature/channel concatenation operator showing two merged feature streams.",
+      "defaultSize": {
+        "w": 34,
+        "h": 34
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/op_concat.meta.json"
+    },
+    {
+      "id": "op_dot",
+      "name": "Hadamard / Element-wise Dot (⊙)",
+      "kind": "static",
+      "tier": "atom",
+      "category": "operator",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "dot",
+        "hadamard",
+        "element-wise",
+        "multiply",
+        "odot",
+        "operator",
+        "atom"
+      ],
+      "description": "Circular element-wise Hadamard dot product operator badge (⊙).",
+      "defaultSize": {
+        "w": 32,
+        "h": 32
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/op_dot.meta.json"
+    },
+    {
+      "id": "op_mul",
+      "name": "Element-wise Multiply (⊗)",
+      "kind": "static",
+      "tier": "atom",
+      "category": "operator",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "multiply",
+        "hadamard",
+        "matmul",
+        "gating",
+        "modulation",
+        "operator"
+      ],
+      "description": "Circular element-wise / matrix multiplication and gating operator badge.",
+      "defaultSize": {
+        "w": 32,
+        "h": 32
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/op_mul.meta.json"
+    },
+    {
+      "id": "op_sub",
+      "name": "Element-wise Subtract (⊖)",
+      "kind": "static",
+      "tier": "atom",
+      "category": "operator",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "subtract",
+        "minus",
+        "diff",
+        "difference",
+        "residual",
+        "operator"
+      ],
+      "description": "Circular element-wise subtraction / difference operator badge.",
+      "defaultSize": {
+        "w": 32,
+        "h": 32
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "static/op_sub.meta.json"
+    },
+    {
+      "id": "ot_matrix_pair",
+      "name": "Optimal Transport Matrix Pair Recipe",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "optimal transport",
+        "ot",
+        "cost matrix",
+        "transport matrix",
+        "alignment",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite combining two atomic matrix_grid bricks and an icon_block_arrow inside a dashed alignment frame.",
+      "defaultSize": {
+        "w": 254,
+        "h": 132
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/ot_matrix_pair.composite.json",
+      "usesAtoms": [
+        "icon_block_arrow",
+        "matrix_grid"
+      ]
+    },
+    {
+      "id": "polar_grid",
+      "name": "Atomic Concentric Polar / Radar Grid",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "science_device",
+      "domains": [
+        "cv",
+        "robotics",
+        "general"
+      ],
+      "tags": [
+        "polar",
+        "radar",
+        "circular",
+        "ray sampling",
+        "bev",
+        "radial",
+        "grid",
+        "sensor",
+        "atom"
+      ],
+      "description": "Concentric polar coordinate / radar grid with radial spokes and optional highlighted ray query dots.",
+      "defaultSize": {
+        "w": 92,
+        "h": 92
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/polar_grid.meta.json"
+    },
+    {
+      "id": "prompt_response_pair",
+      "name": "LLM / VLM Prompt-Response Card Pair Recipe",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml",
+        "nlp"
+      ],
+      "tags": [
+        "llm",
+        "vlm",
+        "prompt",
+        "response",
+        "dialog",
+        "user",
+        "robot",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite combining icon_user, icon_robot, and two rect_block message bubbles inside a dashed prompt panel.",
+      "defaultSize": {
+        "w": 190,
+        "h": 104
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/prompt_response_pair.composite.json",
+      "usesAtoms": [
+        "icon_robot",
+        "icon_user",
+        "rect_block"
+      ]
+    },
+    {
+      "id": "rect_block",
+      "name": "Atomic Rectangle / Pill / Vertical Strip",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "backbone",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "rect",
+        "box",
+        "block",
+        "layer",
+        "conv",
+        "bn",
+        "mlp",
+        "transformer",
+        "pill",
+        "vertical",
+        "bar",
+        "atom"
+      ],
+      "description": "Single indivisible rectangle/pill/header box supporting horizontal or 90-deg vertical rotated text, math subscripts, and corner badges.",
+      "defaultSize": {
+        "w": 124,
+        "h": 56
+      },
+      "ports": [
+        "bottom",
+        "bottom_left",
+        "bottom_right",
+        "left",
+        "right",
+        "top",
+        "top_left",
+        "top_right"
+      ],
+      "metaPath": "parametric/rect_block.meta.json"
+    },
+    {
+      "id": "stacked_frame",
+      "name": "Atomic Stacked Repeating Frame (×N)",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "container",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "stacked",
+        "frame",
+        "container",
+        "N blocks",
+        "repeat",
+        "backbone",
+        "atom"
+      ],
+      "description": "Layered repeating rounded container frame indicating N repeated stages or blocks.",
+      "defaultSize": {
+        "w": 240,
+        "h": 140
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/stacked_frame.meta.json"
+    },
+    {
+      "id": "tensor_stack_3d",
+      "name": "3D Isometric Tensor Stack Recipe (4 Cuboids)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml"
+      ],
+      "tags": [
+        "tensor",
+        "3d",
+        "feature map",
+        "stack",
+        "cnn",
+        "cuboid",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite layering four atomic cuboid_3d slabs into a multi-channel 3D feature tensor stack.",
+      "defaultSize": {
+        "w": 88,
+        "h": 76
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/tensor_stack_3d.composite.json",
+      "usesAtoms": [
+        "cuboid_3d"
+      ]
+    },
+    {
+      "id": "token_sequence",
+      "name": "1D Token / Embedding Sequence Recipe (6 Rects)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml",
+        "nlp"
+      ],
+      "tags": [
+        "token",
+        "sequence",
+        "embedding",
+        "cls",
+        "vit",
+        "llm",
+        "prompt",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite placing six atomic rect_block cells horizontally (highlighted [CLS] token + 5 feature tokens).",
+      "defaultSize": {
+        "w": 136,
+        "h": 34
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/token_sequence.composite.json",
+      "usesAtoms": [
+        "rect_block"
+      ]
+    },
+    {
+      "id": "transformer_layer_stack",
+      "name": "Transformer Decoder / Layer Stack Recipe (3 Rects + Arrows)",
+      "kind": "composite",
+      "tier": "composite",
+      "category": "recipe",
+      "domains": [
+        "cv",
+        "ml",
+        "nlp"
+      ],
+      "tags": [
+        "transformer",
+        "decoder",
+        "self-attention",
+        "cross-attention",
+        "ffn",
+        "stack",
+        "layer",
+        "recipe",
+        "composite"
+      ],
+      "description": "Reference composite stacking three atomic rect_block layers (Self-Attention -> Cross-Attention -> FFN) wired vertically inside a dashed xL frame.",
+      "defaultSize": {
+        "w": 168,
+        "h": 156
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "composites/transformer_layer_stack.composite.json",
+      "usesAtoms": [
+        "rect_block"
+      ]
+    },
+    {
+      "id": "trapezoid_block",
+      "name": "Atomic Directional Trapezoid",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "backbone",
+      "domains": [
+        "cv",
+        "ml",
+        "general"
+      ],
+      "tags": [
+        "trapezoid",
+        "encoder",
+        "decoder",
+        "projection",
+        "lora",
+        "downsampling",
+        "upsampling",
+        "atom"
+      ],
+      "description": "Single directional trapezoid atom (right/left/up/down). Combine two opposing trapezoids + arrow to build LoRA / bottleneck adapters.",
+      "defaultSize": {
+        "w": 100,
+        "h": 82
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/trapezoid_block.meta.json"
+    },
+    {
+      "id": "voxel_cube",
+      "name": "Atomic 3D Voxel Volume Grid Cube",
+      "kind": "parametric",
+      "tier": "atom",
+      "category": "tensor",
+      "domains": [
+        "cv",
+        "robotics",
+        "ml"
+      ],
+      "tags": [
+        "voxel",
+        "volume",
+        "3d",
+        "cube",
+        "grid",
+        "lidar",
+        "point cloud",
+        "occupancy",
+        "atom"
+      ],
+      "description": "Isometric subdivided 3D voxel volume grid cube with optional highlighted active voxel cell or interior LiDAR points.",
+      "defaultSize": {
+        "w": 84,
+        "h": 82
+      },
+      "ports": [
+        "bottom",
+        "left",
+        "right",
+        "top"
+      ],
+      "metaPath": "parametric/voxel_cube.meta.json"
+    }
+  ]
+}

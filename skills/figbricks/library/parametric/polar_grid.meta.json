@@ -1,0 +1,21 @@
+{
+  "id": "polar_grid",
+  "name": "Atomic Concentric Polar / Radar Grid",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "science_device",
+  "domains": ["cv", "robotics", "general"],
+  "tags": ["polar", "radar", "circular", "ray sampling", "bev", "radial", "grid", "sensor", "atom"],
+  "description": "Concentric polar coordinate / radar grid with radial spokes and optional highlighted ray query dots.",
+  "generator": "polar_grid",
+  "defaultSize": { "w": 92, "h": 92 },
+  "preserveAspect": true,
+  "ports": { "left": [0.04, 0.5], "right": [0.96, 0.5], "top": [0.5, 0.04], "bottom": [0.5, 0.96] },
+  "paramsSchema": {
+    "rings": { "type": "integer", "default": 4 },
+    "sectors": { "type": "integer", "default": 8 },
+    "show_queries": { "type": "boolean", "default": true }
+  },
+  "themeTokens": ["surface", "stroke", "accent", "primary", "white"],
+  "provenance": { "source": "cvf25_det_03" }
+}

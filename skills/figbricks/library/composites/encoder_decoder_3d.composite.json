@@ -1,0 +1,26 @@
+{
+  "id": "encoder_decoder_3d",
+  "name": "3D Encoder-Decoder Pyramid Stack Recipe (6 Cuboids)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml"],
+  "tags": ["encoder", "decoder", "3d", "unet", "backbone", "cuboid", "hourglass", "recipe", "composite"],
+  "description": "Reference composite wiring six atomic cuboid_3d slabs into a 3D downsampling-upsampling Encoder-Decoder backbone.",
+  "defaultSize": { "w": 176, "h": 88 },
+  "ports": { "left": [0.02, 0.55], "right": [0.98, 0.5], "top": [0.5, 0.04], "bottom": [0.5, 0.96] },
+  "recipe": {
+    "bricks": [
+      { "id": "e1", "brick": "cuboid_3d", "x": 2, "y": 4, "w": 26, "h": 80, "params": { "color": "{{primary}}", "depth_x": 10, "depth_y": 8 } },
+      { "id": "e2", "brick": "cuboid_3d", "x": 22, "y": 14, "w": 26, "h": 62, "params": { "color": "{{primary_mid}}", "depth_x": 10, "depth_y": 8 } },
+      { "id": "e3", "brick": "cuboid_3d", "x": 42, "y": 24, "w": 26, "h": 44, "params": { "color": "{{primary_light}}", "depth_x": 10, "depth_y": 8 } },
+      { "id": "d1", "brick": "cuboid_3d", "x": 96, "y": 24, "w": 26, "h": 44, "params": { "color": "{{primary_light}}", "depth_x": 10, "depth_y": 8 } },
+      { "id": "d2", "brick": "cuboid_3d", "x": 116, "y": 14, "w": 26, "h": 62, "params": { "color": "{{primary_mid}}", "depth_x": 10, "depth_y": 8 } },
+      { "id": "d3", "brick": "cuboid_3d", "x": 136, "y": 4, "w": 26, "h": 80, "params": { "color": "{{primary}}", "depth_x": 10, "depth_y": 8 } }
+    ],
+    "connectors": [
+      { "id": "bottleneck_link", "from": "e3.right", "to": "d1.left", "route": "straight", "strokeWidth": 1.6, "color": "{{stroke}}" }
+    ]
+  },
+  "provenance": { "source": "cvf25_det_02, cvf25_det_03, cvf25_seg_15" }
+}

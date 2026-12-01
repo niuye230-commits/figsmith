@@ -1,0 +1,78 @@
+{
+  "id": "token_sequence",
+  "name": "1D Token / Embedding Sequence Recipe (6 Rects)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml", "nlp"],
+  "tags": ["token", "sequence", "embedding", "cls", "vit", "llm", "prompt", "recipe", "composite"],
+  "description": "Reference composite placing six atomic rect_block cells horizontally (highlighted [CLS] token + 5 feature tokens).",
+  "defaultSize": { "w": 136, "h": 34 },
+  "ports": {
+    "left": [0.02, 0.5],
+    "right": [0.98, 0.5],
+    "top": [0.5, 0.06],
+    "bottom": [0.5, 0.94]
+  },
+  "paramsSchema": {
+    "first_label": { "type": "string", "default": "CLS" }
+  },
+  "recipe": {
+    "bricks": [
+      {
+        "id": "tok_0",
+        "brick": "rect_block",
+        "x": 2,
+        "y": 2,
+        "w": 20,
+        "h": 30,
+        "params": { "title": "{{first_label|CLS}}", "radius": 3, "font_size": 8.0, "fill": "{{accent_mid}}", "stroke": "{{accent}}" }
+      },
+      {
+        "id": "tok_1",
+        "brick": "rect_block",
+        "x": 25,
+        "y": 2,
+        "w": 20,
+        "h": 30,
+        "params": { "title": "", "radius": 3, "fill": "{{primary_light}}", "stroke": "{{primary}}" }
+      },
+      {
+        "id": "tok_2",
+        "brick": "rect_block",
+        "x": 48,
+        "y": 2,
+        "w": 20,
+        "h": 30,
+        "params": { "title": "", "radius": 3, "fill": "{{primary_light}}", "stroke": "{{primary}}" }
+      },
+      {
+        "id": "tok_3",
+        "brick": "rect_block",
+        "x": 71,
+        "y": 2,
+        "w": 20,
+        "h": 30,
+        "params": { "title": "", "radius": 3, "fill": "{{primary_mid}}", "stroke": "{{primary}}" }
+      },
+      {
+        "id": "tok_4",
+        "brick": "rect_block",
+        "x": 94,
+        "y": 2,
+        "w": 20,
+        "h": 30,
+        "params": { "title": "", "radius": 3, "fill": "{{primary_mid}}", "stroke": "{{primary}}" }
+      },
+      {
+        "id": "tok_5",
+        "brick": "rect_block",
+        "x": 117,
+        "y": 2,
+        "w": 18,
+        "h": 30,
+        "params": { "title": "", "radius": 3, "fill": "{{primary}}", "stroke": "{{primary}}" }
+      }
+    ]
+  }
+}

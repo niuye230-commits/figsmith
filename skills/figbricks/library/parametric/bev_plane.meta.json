@@ -1,0 +1,22 @@
+{
+  "id": "bev_plane",
+  "name": "Atomic Isometric BEV / Perspective Feature Plane",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "tensor",
+  "domains": ["cv", "ml", "robotics"],
+  "tags": ["bev", "plane", "sheet", "slanted", "3d", "rhombus", "feature map", "slab", "atom"],
+  "description": "Single isometric horizontal BEV or perspective feature plane (flat sheet with thickness=0 or thin 3D extruded slab). Stack via bev_plane_stack composite.",
+  "generator": "bev_plane",
+  "defaultSize": { "w": 116, "h": 42 },
+  "preserveAspect": false,
+  "ports": { "left": [0.12, 0.4], "right": [0.88, 0.4], "top": [0.5, 0.05], "bottom": [0.5, 0.95] },
+  "paramsSchema": {
+    "color": { "type": "string", "default": "" },
+    "skew": { "type": "number", "default": 24.0 },
+    "thickness": { "type": "number", "default": 10.0 },
+    "label": { "type": "string", "default": "" }
+  },
+  "themeTokens": ["primary_mid", "text"],
+  "provenance": { "source": "cvf25_det_02, cvf25_det_03, cvf25_det_04, cvf25_det_13, cvf25_det_15" }
+}

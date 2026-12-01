@@ -1,0 +1,20 @@
+{
+  "id": "bev_plane_stack",
+  "name": "Stacked BEV / Multi-Scale Feature Planes Recipe (3 Planes)",
+  "kind": "composite",
+  "tier": "composite",
+  "category": "recipe",
+  "domains": ["cv", "ml", "robotics"],
+  "tags": ["bev", "planes", "stack", "multi-scale", "3d", "radar", "camera", "recipe", "composite"],
+  "description": "Reference composite stacking three atomic bev_plane sheets vertically with progressive depth shading.",
+  "defaultSize": { "w": 116, "h": 68 },
+  "ports": { "left": [0.12, 0.5], "right": [0.88, 0.5], "top": [0.5, 0.05], "bottom": [0.5, 0.95] },
+  "recipe": {
+    "bricks": [
+      { "id": "p_bot", "brick": "bev_plane", "x": 0, "y": 28, "w": 116, "h": 38, "params": { "thickness": 7, "color": "{{primary}}" } },
+      { "id": "p_mid", "brick": "bev_plane", "x": 0, "y": 14, "w": 116, "h": 38, "params": { "thickness": 7, "color": "{{primary_mid}}" } },
+      { "id": "p_top", "brick": "bev_plane", "x": 0, "y": 0, "w": 116, "h": 38, "params": { "thickness": 7, "color": "{{primary_light}}" } }
+    ]
+  },
+  "provenance": { "source": "cvf25_det_03, cvf25_det_15" }
+}

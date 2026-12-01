@@ -1,0 +1,21 @@
+{
+  "id": "distribution_curve",
+  "name": "Atomic Probability / Density Distribution Curve",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "data_slot",
+  "domains": ["cv", "ml", "general"],
+  "tags": ["distribution", "gaussian", "bell curve", "density", "uncertainty", "jsd", "probability", "histogram", "atom"],
+  "description": "Inline unimodal, bimodal, or dual-overlap probability density curve for uncertainty, JSD, or calibration figures.",
+  "generator": "distribution_curve",
+  "defaultSize": { "w": 96, "h": 54 },
+  "preserveAspect": false,
+  "ports": { "left": [0.06, 0.5], "right": [0.94, 0.5], "top": [0.5, 0.1], "bottom": [0.5, 0.88] },
+  "paramsSchema": {
+    "mode": { "type": "string", "default": "dual_overlap", "description": "'unimodal', 'bimodal', or 'dual_overlap'." },
+    "label": { "type": "string", "default": "" },
+    "show_axis": { "type": "boolean", "default": true }
+  },
+  "themeTokens": ["primary", "accent", "stroke", "text"],
+  "provenance": { "source": "cvf25_det_10, cvf25_det_12, cvf25_det_15, cvf25_seg_15" }
+}

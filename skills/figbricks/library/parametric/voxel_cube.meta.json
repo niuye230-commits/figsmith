@@ -1,0 +1,21 @@
+{
+  "id": "voxel_cube",
+  "name": "Atomic 3D Voxel Volume Grid Cube",
+  "kind": "parametric",
+  "tier": "atom",
+  "category": "tensor",
+  "domains": ["cv", "robotics", "ml"],
+  "tags": ["voxel", "volume", "3d", "cube", "grid", "lidar", "point cloud", "occupancy", "atom"],
+  "description": "Isometric subdivided 3D voxel volume grid cube with optional highlighted active voxel cell or interior LiDAR points.",
+  "generator": "voxel_cube",
+  "defaultSize": { "w": 84, "h": 82 },
+  "preserveAspect": true,
+  "ports": { "left": [0.05, 0.6], "right": [0.95, 0.48], "top": [0.55, 0.05], "bottom": [0.4, 0.95] },
+  "paramsSchema": {
+    "subdiv": { "type": "integer", "default": 3 },
+    "highlight_cell": { "type": "boolean", "default": true },
+    "show_points": { "type": "boolean", "default": false }
+  },
+  "themeTokens": ["primary_light", "primary", "accent"],
+  "provenance": { "source": "cvf25_det_02, cvf25_det_09, cvf25_det_13" }
+}

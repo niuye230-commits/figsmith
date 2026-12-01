@@ -18,7 +18,7 @@ Most academic figure tools either require paid external `OPENAI_API_KEY` / `GOOG
 **FigSmith** is built to be **Subscription-Native** and **Editable-First**:
 
 - **Zero External API Keys**: Runs directly inside your existing **Antigravity**, **OpenAI Codex**, or **Claude Code** subscription. Your host agent is the Planner, Stylist, and Visual Critic.
-- **42 Built-in Visual Gene Cards (Offline-Ready, < 1 MB Repo)**: Includes **12 CV/ML starter archetypes** + **30 four-dimension visual gene cards distilled from CVPR 2025 & ICCV 2025 Detection & Segmentation architectures** — pure analytical text, zero copyrighted paper images redistributed.
+- **42 Built-in Visual Gene Cards + 46 Modular SVG Bricks (Offline-Ready, < 1.5 MB Repo)**: Includes **12 CV/ML starter archetypes** + **30 CVPR/ICCV 2025 visual gene cards** alongside the bundled **[`figbricks`](skills/figbricks/SKILL.md) component suite** (**32 Layer-1 atomic primitives + 14 Layer-2 composite recipes**, with automatic user-overlay harvesting to `~/.cache/figsmith/user_bricks/`).
 - **Pick Only the Format You Need**: Choose **Native PPTX**, **Figma**, or **High-DPI PNG/SVG** at the Blueprint Gate (no unwanted bloat exporting all three by default).
 - **100% Natively Editable on macOS / Linux / Windows**:
   - **Cross-Platform `.pptx`**: Cards, dashed stages, textboxes (`<a:noAutofit/>`), subscript/superscript `runs`, and straight arrows compile to native PowerPoint DrawingML shapes; complex vectors embed losslessly via Microsoft `[MS-ODRAWXML]` `asvg:svgBlip` + 3x PNG fallback — **zero Windows/COM required**.
@@ -39,6 +39,11 @@ Most academic figure tools either require paid external `OPENAI_API_KEY` / `GOOG
 
 ![NeurIPS SFT and DPO Protocol Example](examples/ml_rlhf_protocol/preview.png)
 
+### 3. Bundled `figbricks` Modular SVG Component Library (46 Bricks)
+> Browse all **32 Layer-1 Atomic Primitives + 14 Layer-2 Composite Recipes**: [CATALOG.md](CATALOG.md) · [Interactive HTML Gallery (`docs/index.html`)](docs/index.html) · [Visual Overview (`docs/catalog_preview.png`)](docs/catalog_preview.png)
+>
+> Missing primitives encountered during figure authoring or reference ingestion can be harvested cleanly into your persistent user overlay (`~/.cache/figsmith/user_bricks/`) without mutating built-in skill files.
+
 ---
 
 ## 60-Second Installation Guide
@@ -58,8 +63,12 @@ cd figsmith
 # 1. Preview what will be installed (dry-run, touches nothing)
 python3 installers/install.py --target auto --scope global --dry-run
 
-# 2. Install globally for all detected hosts (Antigravity / Codex / Claude Code)
+# 2. Install the full suite (figsmith + figbricks) globally for all detected hosts
 python3 installers/install.py --target auto --scope global
+
+# Optional: install only one skill from the suite
+python3 installers/install.py --target auto --scope global --skill figsmith   # or --without-bricks
+python3 installers/install.py --target auto --scope global --skill figbricks
 
 # Or target a specific host:
 python3 installers/install.py --target antigravity --scope global

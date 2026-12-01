@@ -115,6 +115,14 @@ Do NOT assume the host name statically; probe available capabilities at runtime:
     explain the exact Figma connection step, and offer one-click PPTX export as
     an optional alternative.
 
+### 3. Integrated Modular Authoring with Companion `figbricks` Suite
+- `figsmith` ships with the companion **`figbricks`** skill (`installers/install.py` installs both together by default). Its library combines the read-only built-in catalog (**46+ modules**: 32 Layer-1 Atoms + 14 Layer-2 Composites) with the writable user overlay at **`~/.cache/figsmith/user_bricks/`** (never mutating `SKILL_ROOT`, surviving `--force` upgrades):
+  1. **Mode 1 Ingest (Auto-Grow Library)**: When archiving a reference figure that contains a reusable visual primitive not yet in `figbricks`, extract it as a generic atom or composite into `~/.cache/figsmith/user_bricks/` via `figbricks/scripts/register_brick.py`.
+  2. **Mode 3 → Scene IR Authoring**: Prefer assembling modular architecture diagrams from `figbricks` (`assembly.json` → `assemble_figure.py`) using the Mode 2–3 palette & layout skeleton. For any reusable gap, add the brick to `~/.cache/figsmith/user_bricks/` first; for one-off non-reusable shapes, use the `raw_svg` escape hatch.
+  3. **Native-First Bridge to Mode 4 (PPTX / Figma / SVG)**: Run `figbricks/scripts/assembly_to_scene.py local-outputs/<project-id>/assembly.json --out-scene local-outputs/<project-id>/scene.json`. Standard `rect_block` boxes, text labels (with math `runs`), groups, and real `data_slot` images compile directly into **native editable PPTX/Figma shapes & textboxes**, while complex 3D/matrix/icon geometry compiles into crisp vector `svg` nodes.
+  4. Continue seamlessly into `scripts/validate_scene.py` → Mode 4 Export → Visual Critic (`workflows/05-visual-critic.md`).
+- **If `figbricks` is not installed** (e.g., `--without-bricks`): silently fall back to direct `scene.json` authoring with zero errors.
+
 ---
 
 ## Standard End-to-End Pipeline Summary
@@ -131,7 +139,8 @@ User Method / Goal
    ├─► (Optional, Antigravity/Codex) 2–3 Raster Proposals ──► User Picks Layout
    │
    ▼
-[Scene IR Authoring] Write local-outputs/<project-id>/scene.json (v1)
+[Scene IR Authoring] (Preferred if figbricks installed) assembly.json ──► assembly_to_scene.py ──► scene.json (v1)
+   │                 (Fallback) Author local-outputs/<project-id>/scene.json (v1) directly
    │                 Run scripts/validate_scene.py (Schema + Text Overflow + SVG Audit)
    ▼
 [Mode 4: Export]    Figma MCP  |  scripts/scene_to_pptx.py  |  scripts/scene_to_svg.py
