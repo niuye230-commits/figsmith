@@ -187,7 +187,7 @@ def test_figbricks_native_first_bridge_to_validated_scene_and_editable_pptx(tmp_
     # Composites expanded (lora=2 trapezoids, tens=4 cuboids) + 5 atoms = 11 expanded bricks
     assert len(report["bricks"]) == 11
 
-    # 2. Bridge to Native-First FigSmith scene.json v1
+    # 2. Bridge to Native-First FigSmith scene.json v1 (with uniform target_width=1600 scaling!)
     scene_path = tmp_path / "scene.json"
     scene = assembly_to_scene_v1(
         spec,
@@ -195,7 +195,11 @@ def test_figbricks_native_first_bridge_to_validated_scene_and_editable_pptx(tmp_
         base_dir=tmp_path,
         out_scene_dir=tmp_path,
         native_primitives=True,
+        target_width=1600.0,
     )
+    assert scene["width"] == 1600.0
+    assert scene["height"] == 700.0  # 420 * (1600 / 960)
+    assert abs(scene["metadata"]["scaleFactor"] - (1600.0 / 960.0)) < 1e-3
     scene_path.write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # Verify Native-First node breakdown

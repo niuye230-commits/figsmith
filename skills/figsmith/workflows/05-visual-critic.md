@@ -1,7 +1,9 @@
-# Visual Critic Protocol (Mandatory Dual-Scale QA Loop)
+# Visual Critic Protocol (Single Unified Dual-Scale QA Loop)
 
 A valid JSON or zero-exit export script does **NOT** guarantee visual quality.
-Every exported figure MUST pass visual inspection before delivery.
+Every exported figure MUST pass ONE unified visual inspection before delivery.
+*(Never run a separate 3-round QA loop in `figbricks` AND another 3-round loop
+here — run this protocol once on the actual Mode 4 export.)*
 
 ## Step 1: Generate Dual-Scale Inspection Images
 
@@ -37,13 +39,28 @@ auditing in strict priority order:
    - Consistent padding, alignment along horizontal/vertical baselines, balanced
      whitespace, and restrained palette (<= 3 chromatic hues + neutrals).
 
-## Step 3: Bounded Repair Loop (Max 3 Iterations)
+## Step 3: SSOT Bounded Repair Loop (Max 3 Iterations Total)
 
-- If Priority 1 or 2 defects exist, patch `scene.json` cleanly, re-run
-  `validate_scene.py`, re-export, and re-inspect affected regions.
+Always patch the **Single Source of Truth (SSOT)** — never drift `assembly.json`
+and `scene.json` out of sync:
+
+- **If built via Track 1 (`metadata.source == "figbricks"` / `assembly.json` exists)**:
+  1. Patch `local-outputs/<project-id>/assembly.json` (coordinates, `via`
+     waypoints, brick sizes, or `font_size`).
+  2. Re-bridge via `assembly_to_scene.py --target-width <W> --out-scene scene.json`.
+  3. Re-run `validate_scene.py`, re-export the selected Mode 4 deliverable, and
+     re-inspect affected regions.
+- **If built via Track 2 (Direct `scene.json`)**:
+  1. Patch `local-outputs/<project-id>/scene.json` directly.
+  2. Re-run `validate_scene.py`, re-export the selected Mode 4 deliverable, and
+     re-inspect affected regions.
 - Hard cap at **3 auto-fix iterations** to prevent runaway token spend.
-- On delivery, honestly report:
-  - Delivered file paths / Figma link
-  - QA mode used (`figma_screenshot`, `libreoffice_native`, or `svg_proxy_only`)
-  - Editable layer summary (native text count, native shape count, SVG vector count)
-  - Any remaining minor approximations or physical print-size checks still pending.
+
+## Step 4: Transparent Delivery Summary
+
+On delivery, honestly report:
+- Delivered file paths / Figma link (and SSOT source file: `assembly.json` or `scene.json`)
+- Build Track used (`Track 1: FigBricks`, `Track 2: Direct Scene IR`, or `Track 3 Hybrid`)
+- QA mode used (`figma_screenshot`, `libreoffice_native`, or `svg_proxy_only`)
+- Editable layer summary (native text count, native shape count, SVG vector count, raster image count)
+- Any newly harvested bricks saved to `~/.cache/figsmith/user_bricks/` (if any) and remaining print-size checks.

@@ -1,11 +1,15 @@
-# Mode 3: Blueprint (Fact-Checked Planning & Approval Gate)
+# Mode 3: Blueprint (Fact-Checked Planning, Track Selection & Single Approval Gate)
 
-Always complete this stage **before** generating concept images or authoring
-`scene.json`, unless the user explicitly instructed to skip confirmation.
+Always complete this stage **before** authoring `assembly.json`, authoring
+`scene.json`, or generating Track 3 concept images — unless the user explicitly
+instructed to skip confirmation.
 
-## 1. Manuscript Fact-Check (Zero Hallucination)
+---
 
-Extract and verify directly from the user's method text, equations, or code:
+## 1. Manuscript / Source Fact-Check (Zero Hallucination)
+
+Extract and verify directly from the user's method text, equations, code, or
+uploaded source image (Entry B):
 - Exact module/component names and acronyms (e.g., `Cross-Scale Query Decoder`)
 - Exact mathematical symbols, loss terms (e.g., `L_cls`, `L_box`, `L_mask`), and
   tensor shapes (e.g., `B x N x C`, `H/8 x W/8`)
@@ -15,45 +19,80 @@ Extract and verify directly from the user's method text, equations, or code:
 - List any ambiguous or missing details explicitly as open questions instead of
   guessing.
 
-## 2. Physical Dimension & Typography Budget
+---
 
-Choose canvas size in `scene.json` units so editing and final print scaling stay clean:
-- **CVPR / ICCV / ECCV double-column (~174 mm)**: default canvas `1600 x 720` to `1600 x 880` (`aspect ~2.0–2.3:1`)
-- **CVPR / ICCV single-column (~83 mm)**: default canvas `840 x 700` to `840 x 960`
-- **NeurIPS / ICML full text-width (~140 mm)**: default canvas `1400 x 640` to `1400 x 820`
-- **Minimum editor font size**: `>= 16` canvas units (body labels 16–18, module
-  titles 18–20, stage headers 20–24) so text remains crisp at journal print scale.
+## 2. Physical Dimension & Unified Scale Budget
 
-## 3. Present Textual Structural Blueprint (Mandatory Gate)
+Select the target FigSmith canvas width (`TARGET_WIDTH`) up front so **Track 1
+(`figbricks`) and Track 2 (Direct `scene.json`) produce identical print
+readability** in PPTX, Figma, and SVG:
 
-Present a crisp, scannable blueprint containing:
-1. **Target Venue, Physical Width & Selected Output Format(s)**:
-   - Confirm the user's chosen deliverable(s) — **do NOT default to exporting all three**:
-     - `PPTX` (cross-platform native editable `.pptx`)
-     - `Figma` (native editable Figma frame via MCP)
-     - `Image` (publication `.svg` + high-DPI `.png`)
-   - Only run multiple exporters if the user explicitly requests them.
-2. **Adopted Style Contract** (which `spec_id` supplies layout vs. palette vs. primitives)
-3. **Zone-by-Zone Content Map** (exact panel order, module boxes, verified symbols/shapes,
-   arrow semantics)
-4. **Explicit Exclusions** (no redundant figure title/caption inside canvas, no
-   decorative shadows/neon glow, no fabricated metrics)
-5. **Host Execution Path Preview**:
-   - Antigravity / Codex: ask if user wants 2–3 quick raster layout proposals first
-     or direct vector compilation.
-   - Claude Code / Desktop: proceed directly from approved blueprint to Scene IR
-     vector compilation (and optionally render 2 SVG layout variants for choice).
-   - **Modular Vector Acceleration (`figbricks` companion)**: if `figbricks` is
-     installed, run `search_bricks.py` to map each blueprint module to existing
-     Layer-1 Atoms / Layer-2 Composites. Triage any uncovered element cleanly:
-     - **Reusable missing primitive**: propose creating a generic atom/composite
-       in `~/.cache/figsmith/user_bricks/` first (auto-growing the library!) before
-       assembling `assembly.json`.
-     - **One-off bespoke shape**: use `raw_svg` escape hatch inside `assembly.json`
-       (or add a local custom `svg` node in `scene.json`) instead of polluting the
-       reusable library.
-     - Compile via `assemble_figure.py` → bridge via Native-First
-       `assembly_to_scene.py` to `scene.json` v1 (keeps `rect_block` boxes, text,
-       subscripts, and images natively editable in PPTX & Figma!).
+| Venue & Column Fit | Physical Width | Target `scene.json` Width (`--target-width`) | Typical Height | Minimum Editor Font Size |
+| :--- | :---: | :---: | :---: | :---: |
+| **CVPR / ICCV / ECCV Double-Column** | ~174 mm | **`1600`** | `720–880` | `>= 16` |
+| **NeurIPS / ICML Full Text-Width** | ~140 mm | **`1400`** | `640–820` | `>= 16` |
+| **CVPR / ICCV Single-Column** | ~83 mm | **`840`** | `680–960` | `>= 14–16` |
 
-Wait for user approval (or requested edits) before entering Mode 4.
+- When using **Track 1 (`figbricks`)**, you may lay out `assembly.json` on its
+  natural modular grid (e.g., `1100–1300 px` wide with default brick sizes), then
+  pass **`--target-width <1600|1400|840>`** to `assembly_to_scene.py` so canvas,
+  stroke widths, radii, and font sizes scale uniformly to FigSmith's print budget.
+
+---
+
+## 3. Deterministic Build Track Selection (Run `figbricks` Coverage Audit)
+
+Before presenting the Blueprint, pick **exactly one** Build Track:
+
+1. **Audit `figbricks` coverage** *(if companion `figbricks` is installed)*:
+   Run `figbricks/scripts/search_bricks.py` against the planned modules and
+   estimate brick coverage (built-in 46 bricks + `~/.cache/figsmith/user_bricks/`).
+2. **Apply the strict Track Decision Rule**:
+   - **Track 1 — FigBricks Modular Assembly** *(Default Workhorse)*:
+     Choose when `figbricks` is installed **AND** the figure is a modular
+     architecture / pipeline / module zoom / training diagram with **≥ 70% brick
+     coverage**. Triage uncovered items cleanly:
+     - **Reusable general primitive** (e.g., 3DGS camera frustum, point-cloud
+       slice, robotic arm icon) → propose adding it once to
+       `~/.cache/figsmith/user_bricks/` (auto-growing library) before assembly.
+     - **One-off bespoke shape** → inline via `raw_svg` escape hatch in
+       `assembly.json` (never pollute the library, never block drafting).
+   - **Track 2 — Direct Scene IR (`scene.json`)**:
+     Choose for qualitative comparison grids (multi-image crops + zoom-ins),
+     text/formula comparison tables, bespoke artistic curves/gradients, brick
+     coverage **< 50%**, or when `figbricks` is not installed (`--without-bricks`).
+   - **Track 3 — AI Raster Concept / Asset First** *(Strict Opt-In)*:
+     Offer/recommend **ONLY** when the host has native image generation
+     (`image-generator` / `generate_image` / `$imagegen`) **AND**:
+     - User explicitly asked to explore 2–3 visual concepts first (**Layout
+       Exploration** → user picks 1 → rebuild 100% cleanly via Track 1 or 2), OR
+     - Figure needs realistic 3D scenes / Teaser art / embodied visuals
+       (**Hybrid Illustration** → generate **text-free** artwork for
+       `data_slot`/`image`, then overlay native vector arrows & editable text via
+       Track 1 or 2).
+     *(Do NOT ask about Track 3 on standard modular architectures or on Claude Code.)*
+
+---
+
+## 4. Present the Single Consolidated Blueprint Gate (5-Line Decision Card)
+
+Merge all approvals into **ONE** crisp message so the user can say "OK / 同意"
+and immediately proceed to build & export:
+
+```markdown
+### Blueprint Decision Card
+1. **参考风格 (Style Reference)**：`cvf_det_001`（默认推荐：蓝橙左→右双分支）｜备选：`cvf_seg_004`（上下双层）、`nips_arch_001`（冷静靛灰），或直接贴一张你喜欢的图替换
+2. **构建赛道 (Build Track)**：推荐 **Track 1（FigBricks 积木拼装，覆盖率 ~90%）** → 桥接 `scene.json`（`--target-width 1600`）
+   *(若是 Teaser/写实 3D 场景则推荐 Track 3 混合插画；若是定性对比多图网格则推荐 Track 2 原生直写)*
+3. **积木缺口 (Brick Gaps)**：无缺口（或：建议沉淀 1 个通用积木 `camera_frustum_2d` 到 `~/.cache/figsmith/user_bricks/` + 1 处一次性 `raw_svg`）
+4. **交付格式 (Target Deliverable)**：请确认仅导出 **`PPTX`** / **`Figma`** / **`Image (SVG+PNG)`** 中的哪一项（若你前文已指定则直接锁定）
+5. **画布与排除项 (Canvas & Exclusions)**：CVPR 双栏 `1600 × 760`；画布内不含图题/Caption、无装饰阴影、无虚构指标
+```
+
+Follow the Decision Card with the **Zone-by-Zone Content Map** (exact panel
+order, module names, verified symbols/tensor shapes, solid vs. dashed arrow
+semantics) and any open manuscript questions.
+
+Wait for user approval (or edits) before entering the Build & Mode 4 Export phase.
+*(For Entry B — converting an existing uploaded image — keep this Gate ultra-short:
+just confirm extracted text/symbols, Track 1 vs. Track 2, and target format.)*

@@ -536,6 +536,7 @@ def assembly_to_scene_v1(
     base_dir: Path | None = None,
     out_scene_dir: Path | None = None,
     native_primitives: bool = True,
+    target_width: float | None = None,
 ) -> dict[str, Any]:
     """Convert an assembly.json spec into a schema-valid FigSmith scene.json v1."""
     _, report = compile_assembly(
@@ -864,7 +865,56 @@ def assembly_to_scene_v1(
     }
     if assets:
         scene["assets"] = assets
+    if target_width is not None and float(target_width) > 0 and cw > 0:
+        _scale_scene_uniformly(scene, float(target_width) / float(cw))
     return scene
+
+
+def _scale_scene_uniformly(scene: dict[str, Any], sf: float) -> None:
+    """Uniformly scale a scene.json v1 canvas, coordinates, radii, strokes, and font sizes by `sf`.
+
+    Allows compact FigBricks assemblies (e.g., 1200px wide, 13px labels) to map seamlessly
+    onto FigSmith's standard canvas & print-typography scale (e.g., 1600px wide, ~17px labels)
+    while keeping SVG `viewBox` geometry 100% lossless.
+    """
+    if abs(sf - 1.0) < 1e-4:
+        return
+    scene["width"] = round(float(scene["width"]) * sf, 2)
+    scene["height"] = round(float(scene["height"]) * sf, 2)
+    policy = scene.get("typographyPolicy")
+    if isinstance(policy, dict) and "minEditorFontSize" in policy:
+        policy["minEditorFontSize"] = round(float(policy["minEditorFontSize"]) * sf, 1)
+    meta = scene.setdefault("metadata", {})
+    meta["scaleFactor"] = round(sf, 4)
+
+    for node in scene.get("nodes", []):
+        for key in ("x", "y", "w", "h"):
+            if key in node and isinstance(node[key], (int, float)):
+                node[key] = round(float(node[key]) * sf, 2)
+        ntype = node.get("type")
+        if ntype == "rect":
+            for key in ("r", "sw"):
+                if key in node and isinstance(node[key], (int, float)):
+                    node[key] = round(float(node[key]) * sf, 2)
+            if isinstance(node.get("dash"), str) and node["dash"].strip():
+                parts = [f"{round(float(tok) * sf, 2):g}" for tok in node["dash"].split()]
+                node["dash"] = " ".join(parts)
+        elif ntype == "text":
+            if isinstance(node.get("size"), (int, float)):
+                node["size"] = round(float(node["size"]) * sf, 1)
+            if isinstance(node.get("lineHeight"), (int, float)):
+                node["lineHeight"] = round(float(node["lineHeight"]) * sf, 2)
+            if isinstance(node.get("center"), list) and len(node["center"]) == 2:
+                node["center"] = [round(float(node["center"][0]) * sf, 2), round(float(node["center"][1]) * sf, 2)]
+            for run in node.get("runs") or []:
+                if isinstance(run.get("size"), (int, float)):
+                    run["size"] = round(float(run["size"]) * sf, 1)
+        elif ntype == "svg" and isinstance(node.get("svg"), str):
+            # Keep original viewBox intact so vector geometry scales cleanly to new (w, h)
+            svg_s = node["svg"]
+            svg_s = re.sub(r'(\bwidth=")[^"]+(")', rf'\g<1>{node["w"]:.2f}\2', svg_s, count=1)
+            svg_s = re.sub(r'(\bheight=")[^"]+(")', rf'\g<1>{node["h"]:.2f}\2', svg_s, count=1)
+            node["svg"] = svg_s
 
 
 def main() -> int:
@@ -873,6 +923,12 @@ def main() -> int:
     parser.add_argument("--library", help="Optional override built-in library directory")
     parser.add_argument("--user-library", help="Optional override user overlay library directory")
     parser.add_argument("--out-scene", required=True, help="Output scene.json path")
+    parser.add_argument(
+        "--target-width",
+        type=float,
+        default=None,
+        help="Optional target scene width in FigSmith canvas units (e.g. 1600 for CVPR double-column, 1400 for NeurIPS, 840 for single-column) to scale canvas & typography uniformly.",
+    )
     parser.add_argument(
         "--pure-svg-bricks",
         action="store_true",
@@ -892,7 +948,9 @@ def main() -> int:
         base_dir=asm_path.parent,
         out_scene_dir=out_path.parent,
         native_primitives=not args.pure_svg_bricks,
+        target_width=args.target_width,
     )
+    scene.setdefault("metadata", {})["sourceAssembly"] = asm_path.name
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(scene, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     n_rect = sum(1 for n in scene["nodes"] if n["type"] == "rect")

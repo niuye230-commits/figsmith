@@ -21,7 +21,9 @@ metadata:
 
 Resolve `SKILL_ROOT` as the directory containing this `SKILL.md`.
 - Core SVG scripts (`search_bricks.py`, `add_svg_brick.py`, `build_gallery.py`, `register_brick.py`, `render_brick.py`, `assemble_figure.py`, `assembly_to_scene.py`, `render_catalog.py` without `--out-png`) run with stdlib `python3` only — zero external API keys, zero pip installs needed.
-- **Standalone Asset Library First**: Users can use `figbricks` on its own to collect, organize, theme, and export reusable scientific SVG modules — browsing visually in `docs/index.html` to copy/download SVGs for manual drawing (PowerPoint, Keynote, Figma, Illustrator) or to paste structured SVG prompts into other AI tools (ChatGPT, Claude, Gemini, FigSmith).
+- **Standalone Asset Library vs. Suite Role Boundary**:
+  - **When used standalone (or for single-brick / library tasks)**: Use `figbricks` directly to extract reusable SVG modules from a paper figure, browse/search the 46-brick catalog (`docs/index.html` / `search_bricks.py`), customize/theme individual SVG bricks, import custom `.svg` files, or assemble quick standalone SVGs.
+  - **When installed alongside `figsmith` for full paper figures (PPTX / Figma / multi-panel blueprints)**: Let **`figsmith` act as the Orchestrator** (reference style retrieval, 1-card Blueprint Gate, Track 1 `assembly.json` SSOT, `--target-width` scene scaling, Mode 4 export, and 1 unified Visual Critic loop — skipping duplicate QA loops).
 - When rendering PNG previews (`--out-png` / `--preview-png`), run with `uv run --with resvg-py --with Pillow python "<SKILL_ROOT>/scripts/..."` (or an active venv containing `resvg_py` and `PIL`).
 - Store per-figure working outputs (`assembly.json`, assembled `.svg`/`.png`, exported `scene.json`) in the user's current workspace under `local-outputs/<project-id>/`.
 - **Dual-Layer Brick Library (Never Mutate `SKILL_ROOT`)**:
@@ -88,9 +90,10 @@ python3 "<SKILL_ROOT>/scripts/add_svg_brick.py" path/to/my_sensor.svg \
 # 7. Rebuild standalone interactive HTML gallery (works offline via file:// or GitHub Pages)
 python3 "<SKILL_ROOT>/scripts/build_gallery.py" --out-html docs/index.html
 
-# 8. Optional: Export assembly.json -> FigSmith scene.json v1 (for PPTX / Figma)
+# 8. Optional: Export assembly.json -> FigSmith scene.json v1 (for PPTX / Figma, with optional uniform canvas scaling)
 python3 "<SKILL_ROOT>/scripts/assembly_to_scene.py" \
   local-outputs/<project>/assembly.json \
+  --target-width 1600 \
   --out-scene local-outputs/<project>/scene.json
 ```
 

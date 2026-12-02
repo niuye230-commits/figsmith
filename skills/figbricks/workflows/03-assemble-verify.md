@@ -26,7 +26,10 @@ Write `local-outputs/<project-id>/assembly.json` matching `schemas/assembly.sche
 
 ---
 
-## Step 3: Compile & Dual-Check Visual QA
+## Step 3: Compile & Dual-Check Visual QA *(Standalone `figbricks` Mode)*
+
+> **When invoked from `figsmith` (Track 1 for PPTX / Figma / SVG delivery)**:
+> **Skip Step 3** and go straight to **Step 4** (`assembly_to_scene.py --target-width <1600|1400|840>`) so Visual Critic runs **once** on the actual exported PPTX/Figma/SVG deliverable (`figsmith/workflows/05-visual-critic.md`), patching `assembly.json` as the SSOT if defects appear.
 
 1. Compile editable SVG + high-DPI PNG:
    ```bash
@@ -45,12 +48,14 @@ Write `local-outputs/<project-id>/assembly.json` matching `schemas/assembly.sche
 
 ---
 
-## Step 4: Optional FigSmith Bridge (PPTX / Figma Handoff)
+## Step 4: FigSmith Bridge (PPTX / Figma / Publication SVG Handoff)
 
-If the user also wants native PowerPoint (`.pptx`) or Figma canvas layers:
+When exporting to native PowerPoint (`.pptx`), Figma canvas layers, or scaled publication SVG:
 ```bash
 python3 "<SKILL_ROOT>/scripts/assembly_to_scene.py" \
   local-outputs/<project-id>/assembly.json \
+  --target-width 1600 \
   --out-scene local-outputs/<project-id>/scene.json
 ```
-Then hand `scene.json` directly to `figsmith` (`workflows/04-render-pptx.md` or `workflows/04-render-figma.md`).
+*(Use `--target-width 1600` for CVPR/ICCV double-column, `1400` for NeurIPS full-width, or `840` for single-column so canvas & font sizes align with FigSmith's print budget.)*
+Then hand `scene.json` directly to `figsmith` (`workflows/04-render-pptx.md`, `workflows/04-render-figma.md`, or `workflows/04-render-svg.md`).
